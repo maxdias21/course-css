@@ -1,0 +1,75 @@
+body {
+    font-family: "Montserrat", sans-serif;
+}
+
+#product-overview {
+    background: #ff1b68;
+}
+
+.section-title {
+    color: #2ddf5c;
+}
+
+
+/* O h1 que for descendente de #product-overview vai ser estilizado
+Não precisa ser filho direto, pode ser assim:
+<div id="product-overview">
+    <div>
+        <p>O texto aqui vai ser estilizado</p>
+    </div>
+</div>
+*/
+#product-overview h1 {
+    color: white;
+    /* Aqui é o resto da configuração do Google Font */
+    font-family: "Anton", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+/*
+Seleciona o irmão seguinte imediatamente. Para funcionar, um p tem que vir logo abaixo de h2
+Se tiver h2 + p e outro p, apenas o primeiro p que vem logo abaixo do H2 vai ser selecionado
+<h2>Vai funcionar pois o p vem logo abaixo</h2>
+<p>Eu vou ser selecionado</p>
+
+O exemplo abaixo, não vai funcionar, pois o p não está abaixo do H2
+<h2>Não vai funcionar</h2>
+<h3>Estou logo abaixo do H2</h3>
+<p>Não vai funcionar</p>
+*/
+h2 + p {
+    color: red;
+}
+
+/*
+Seleciona todos os irmãos que vem abaixo dele. No caso, todo o que vier abaixo de h3 vai ser selecionado.
+Se tiver h3 + p + div + p ele funciona, pode ter obstáculos no caso.
+<h3>Título</h3>
+<p>Vou ser selecionado</p>
+<h3>Estou logo abaixo do H2</h3>
+<p>Vai ser selecionado também</p>
+*/
+h3 ~ p {
+    color: green;
+}
+
+/*
+Seleciona todos os p que são filhos diretos da div
+<div>
+    <p>Eu vou funcionar</p>
+    <span>nada</span>
+    <p>Eu vou funcionar</p>
+
+    <span>
+        <p>Não vou funcionar, pois não sou filho direto de p</p>
+    </span>
+</div>
+*/
+div > p {
+    color: green;
+}
+
+[disabled] {
+    color: red;
+}

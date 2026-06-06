@@ -1,0 +1,15 @@
+Crie uma caixa bonita (uma div) com algum conteúdo (por exemplo: “Eu sou uma caixa!”), adicione padding, uma borda (estilize como quiser) e uma margem.
+
+Caso ainda não tenha feito isso: defina valores diferentes de padding e margin para os quatro lados da caixa.
+
+Adicione a mesma caixa abaixo da primeira e observe se você consegue identificar algum comportamento estranho.
+
+Defina a altura da primeira caixa como 100% da altura da janela do navegador.
+
+Volte a primeira caixa para uma altura mais razoável de 300px e defina sua largura como 50%.
+
+Posicione as duas caixas lado a lado.
+
+“Esconda” a caixa número 1 e observe como isso altera a página.
+
+Adicione um efeito de hover na ÚLTIMA div usando pseudo-classes.

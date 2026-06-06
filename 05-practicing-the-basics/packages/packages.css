@@ -1,0 +1,103 @@
+/* ===== CONTEÚDO PRINCIPAL ===== */
+
+main {
+    padding-top: 32px; /* Espaço entre o topo da página e o conteúdo */
+}
+
+
+/* ===== CARD DE PACOTE ===== */
+
+.package {
+    width: 80%; /* Largura do card */
+    margin: 16px 0; /* Espaço vertical entre os pacotes */
+    border: 4px solid #0e4f1f; /* Borda verde */
+    border-left: none; /* Remove a borda esquerda (estilo visual) */
+}
+
+
+/* ===== LISTA DE PLANOS (REAPROVEITADA) ===== */
+
+.plan__list {
+    width: 80%; /* Limita largura */
+    margin: auto; /* Centraliza */
+}
+
+
+/* ===== INTERAÇÃO (HOVER / CLICK) ===== */
+
+.package:hover,
+.package:active {
+    box-shadow: 2px 2px 2px rgba(0, 0, 0, 0.5); /* Sombra ao passar o mouse */
+    border-color: #ff5454 !important; /* Muda cor da borda (força prioridade) */
+}
+
+
+/* ===== LINK QUE ENVOLVE O PACOTE ===== */
+
+.package a {
+    text-decoration: none; /* Remove sublinhado */
+    color: inherit; /* Usa a cor do elemento pai */
+    display: block; /* Faz o link ocupar todo o card */
+    padding: 32px; /* Espaçamento interno clicável */
+}
+
+
+/* ===== TEXTO DO PACOTE ===== */
+
+.package__subtitle {
+    color: #979797; /* Cinza para subtítulo */
+}
+
+
+/* ===== ÁREA DE INFORMAÇÃO ===== */
+
+.package__info {
+    padding: 16px; /* Espaçamento interno */
+    border: 1px solid #0e4f1f; /* Borda verde fina */
+    font-size: 20px; /* Texto maior */
+    color: #0e4f1f; /* Texto verde */
+    background: white; /* Fundo branco */
+}
+
+
+/* ===== LIMPA FLOATS ===== */
+
+.clearfix {
+    clear: both; /* Força o elemento a ficar abaixo de elementos com float */
+}
+
+
+/* ===== PACOTE PLUS ===== */
+
+#plus {
+    background: rgba(213, 255, 230, 0.95); /* Fundo verde claro com transparência */
+}
+
+
+/* ===== PACOTE FREE ===== */
+
+#free {
+    background: rgba(234, 252, 237, 0.95); /* Fundo ainda mais claro */
+    float: right; /* Joga o card para a direita */
+    border-right: none; /* Remove borda direita */
+    border-left: 4px solid #0e4f1f; /* Adiciona borda esquerda */
+}
+
+
+/* ===== PACOTE PREMIUM ===== */
+
+#premium {
+    background: rgba(14, 79, 31, 0.95); /* Fundo verde escuro */
+}
+
+
+/* Título do premium */
+#premium .package__title {
+    color: white; /* Texto branco */
+}
+
+
+/* Subtítulo do premium */
+#premium .package__subtitle {
+    color: #bbb; /* Cinza claro */
+}

@@ -1,0 +1,251 @@
+/* importa fonte do Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+* {
+  /* faz padding e border serem incluídos no cálculo de largura/altura */
+  box-sizing: border-box;
+}
+
+body {
+  /* fonte principal do site (comentada no momento) */
+  /* font-family: "Montserrat", sans-serif; */
+
+  /* remove margem padrão do navegador */
+  margin: 0;
+}
+
+/* fundo escuro que aparece quando modal/menu abre */
+.backdrop {
+  position: fixed; /* fixa na tela */
+  display: none; /* escondido por padrão */
+  top: 0; /* começa no topo */
+  left: 0; /* começa na esquerda */
+  z-index: 100; /* prioridade na pilha de elementos */
+  width: 100vw; /* largura total da viewport */
+  height: 100vh; /* altura total da viewport */
+  background: rgba(0, 0, 0, 0.5); /* fundo preto semi-transparente */
+}
+
+/* área principal da página */
+main {
+  /* garante altura mínima da tela descontando header e footer */
+  min-height: calc(100vh - 3.5rem - 8rem);
+
+  /* espaço para compensar header fixo */
+  margin-top: 3.5rem;
+}
+
+/* header principal */
+.main-header {
+  width: 100%; /* ocupa largura total */
+  position: fixed; /* fica fixo no topo */
+  top: 0;
+  left: 0;
+  background: #2ddf5c; /* fundo verde */
+  padding: 0.5rem 1rem; /* espaço interno */
+  z-index: 1; /* prioridade sobre conteúdo */
+}
+
+/* elementos diretos dentro do header */
+.main-header > div {
+  display: inline-block; /* ficam lado a lado */
+  vertical-align: middle; /* alinhamento vertical */
+}
+
+/* botão hamburger do menu mobile */
+.toggle-button {
+  width: 3rem;
+  background: transparent; /* sem fundo */
+  border: none; /* remove borda */
+  cursor: pointer; /* cursor de clique */
+  padding-top: 0;
+  padding-bottom: 0;
+  vertical-align: middle;
+}
+
+/* remove outline ao focar */
+.toggle-button:focus {
+  outline: none;
+}
+
+/* barras do botão hamburger */
+.toggle-button__bar {
+  width: 100%;
+  height: 0.2rem; /* espessura da barra */
+  background: black;
+  display: block;
+  margin: 0.6rem 0; /* espaço entre barras */
+}
+
+/* logo do site */
+.main-header__brand {
+  color: #0e4f1f;
+  text-decoration: none; /* remove sublinhado */
+  font-weight: bold;
+  height: 2.5rem;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* imagem do logo */
+.main-header__brand img {
+  height: 100%; /* ocupa toda altura do container */
+}
+
+/* navegação principal */
+.main-nav {
+  display: inline-block;
+  text-align: right; /* alinha itens à direita */
+  width: calc(100% - 122px); /* espaço restante do header */
+  vertical-align: middle;
+}
+
+/* lista de links da navegação */
+.main-nav__items {
+  margin: 0;
+  padding: 0;
+  list-style: none; /* remove bolinhas */
+}
+
+/* item individual do menu */
+.main-nav__item {
+  display: inline-block;
+  margin: 0 1rem; /* espaço entre links */
+}
+
+/* links do menu */
+.main-nav__item a,
+.mobile-nav__item a {
+  text-decoration: none;
+  color: #0e4f1f;
+  font-weight: bold;
+  padding: 0.2rem 0;
+}
+
+/* efeito hover nos links */
+.main-nav__item a:hover,
+.main-nav__item a:active {
+  color: white;
+  border-bottom: 5px solid white; /* linha inferior ao passar mouse */
+}
+
+/* botão CTA (call to action) */
+.main-nav__item--cta a,
+.mobile-nav__item--cta a {
+  color: white;
+  background: #ff1b68;
+  padding: 0.5rem 1rem;
+  border-radius: 8px; /* bordas arredondadas */
+}
+
+/* hover do botão CTA */
+.main-nav__item--cta a:hover,
+.main-nav__item--cta a:active,
+.mobile-nav__item--cta a:hover,
+.mobile-nav__item--cta a:active {
+  color: #ff1b68;
+  background: white;
+  border: none;
+}
+
+/* rodapé */
+.main-footer {
+  background: black;
+  padding: 2rem;
+  margin-top: 3rem;
+}
+
+/* lista de links do rodapé */
+.main-footer__links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+}
+
+/* item do rodapé */
+.main-footer__link {
+  display: inline-block;
+  margin: 0 1rem;
+}
+
+/* link do rodapé */
+.main-footer__link a {
+  color: white;
+  text-decoration: none;
+}
+
+/* hover no rodapé */
+.main-footer__link a:hover,
+.main-footer__link a:active {
+  color: #ccc;
+}
+
+/* menu mobile */
+.mobile-nav {
+  display: none; /* escondido inicialmente */
+  position: fixed;
+  z-index: 101;
+  top: 0;
+  left: 0;
+  background: white;
+  width: 80%; /* ocupa 80% da tela */
+  height: 100vh;
+}
+
+/* lista de itens do menu mobile */
+.mobile-nav__items {
+  width: 90%;
+  height: 100%;
+  list-style: none;
+  margin: 10% auto;
+  padding: 0;
+  text-align: center;
+}
+
+/* item do menu mobile */
+.mobile-nav__item {
+  margin: 1rem 0;
+}
+
+/* link do menu mobile */
+.mobile-nav__item a {
+  font-size: 1.5rem;
+}
+
+/* estilo padrão de botão */
+.button {
+  background: #0e4f1f;
+  color: white;
+  font: inherit;
+  border: 1.5px solid #0e4f1f;
+  padding: 0.5rem;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* hover do botão */
+.button:hover,
+.button:active {
+  background: white;
+  color: #0e4f1f;
+}
+
+/* remove outline ao focar */
+.button:focus {
+  outline: none;
+}
+
+/* botão desabilitado */
+.button[disabled] {
+  cursor: not-allowed; /* cursor proibido */
+  border: #a1a1a1;
+  background: #ccc;
+  color: #a1a1a1;
+}
+
+/* classe usada via JavaScript para mostrar elementos */
+.open {
+  display: block !important;
+}

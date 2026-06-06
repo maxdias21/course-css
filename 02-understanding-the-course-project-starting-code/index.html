@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>uHost</title>
+    <link rel="shortcut icon" href="favicon.png">
+
+    <!-- Fonte do Google Font -->
+    <!-- Tem que colocar a fonte no CSS agora, coloquei no main.css -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+
+    <!-- Outra fonte do Goole Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+          rel="stylesheet">
+
+    <!-- Importar arquivo CSS -->
+    <link rel="stylesheet" href="./main.css">
+
+    <!-- Comentários usando a tag style
+    <style>
+        /* Aqui todas as tags section recebe esse estilo */
+        section {
+            background: #ff1b68;
+        }
+    </style>
+     Comentários usando a tag style -->
+</head>
+
+<body>
+<main>
+    <!-- Uma dar formas de usar CSS INLINE -->
+    <!-- Vou comentar pois vou testar outras formas -->
+    <!--
+    <section style="background: red">
+        <h1>Get the freedom you deserve.</h1>
+    </section>
+    -->
+
+    <section id="product-overview">
+        <h1 class="first-section-title">Get the freedom you deserve.</h1>
+    </section>
+    <section id="plans">
+        <h1 class="section-title">Choose your Plan</h1>
+        <p>Make sure you get the most for your money!</p>
+    </section>
+    <hr>
+    <!-- Testando o seletor + -->
+    <section>
+        <h2>Testing + selector</h2>
+        <p>I'm working...</p>
+        <p>I'm not working...</p>
+        <h2>Testing + selector</h2>
+        <h3>+ selector won't working</h3>
+        <p>I'm not working...</p>
+    </section>
+    <hr>
+    <!-- Testando o seletor ~ -->
+    <section>
+        <h3>Testing + selector</h3>
+        <p>I'm working...</p>
+        <p>I'm working...</p>
+        <h2>Testing + selector</h2>
+        <h3>+ selector won't working</h3>
+        <p>I'm working...</p>
+    </section>
+    <hr>
+    <!-- Testando seletor > -->
+    <div>
+        <h3>Testing > selector</h3>
+        <p>I'm working...</p>
+        <p>I'm working...</p>
+        <span>
+            <p>Não vai funcionar</p>
+            <p>Não vai funcionar</p>
+        </span>
+    </div>
+
+    <button disabled>Clique aqui</button>
+</main>
+</body>
+
+</html>

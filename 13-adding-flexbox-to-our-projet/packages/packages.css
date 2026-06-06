@@ -1,0 +1,176 @@
+/* carrega fonte local regular */
+@font-face {
+    font-family: "AnonymousPro";
+    src: url("anonymousPro-Regular.ttf") format("truetype");
+}
+
+/* carrega versão bold da mesma fonte */
+@font-face {
+    font-family: "AnonymousPro";
+    src: url("anonymousPro-Bold.ttf");
+    font-weight: 700;
+}
+
+/* espaço no topo para não colar no header fixo */
+main {
+    padding-top: 2rem;
+}
+
+/* imagem de fundo fixa da página */
+.background {
+    background: url("../images/plans-background.jpg") center/cover;
+
+    /* deixa imagem levemente cinza */
+    filter: grayscale(40%);
+
+    /* ocupa toda tela */
+    width: 100vw;
+    height: 100vh;
+
+    /* fundo fixo atrás de tudo */
+    position: fixed;
+    z-index: -1;
+}
+
+/* card de plano (pricing package) */
+.package {
+    width: 80%;
+    margin: 1rem 0;
+
+    /* borda lateral estilo destaque */
+    border: 4px solid #0e4f1f;
+    border-left: none;
+
+    position: relative; /* necessário para badge posicionada */
+}
+
+/* efeito ao passar mouse */
+.package:hover,
+.package:active {
+    box-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+
+    /* borda muda de cor */
+    border-color: #ff5454;
+}
+
+/* link ocupa todo card clicável */
+.package a {
+    text-decoration: none;
+    color: inherit; /* herda cor do card */
+
+    display: block;
+    padding: 2rem;
+}
+
+/* badge no canto (ex: "Recommended") */
+.package__badge {
+    position: absolute;
+
+    top: 0;
+    right: 0;
+
+    margin: 1.2rem;
+
+    font-size: 0.8rem;
+
+    color: white;
+    background: #ff5454;
+
+    padding: 0.5rem;
+}
+
+/* subtítulo do plano */
+.package__subtitle {
+    color: #979797;
+}
+
+/* caixa com info adicional do plano */
+.package__info {
+    padding: 1rem;
+
+    border: 1px solid #0e4f1f;
+
+    color: #0e4f1f;
+    background: white;
+
+    font-size: 1.2rem;
+
+    /* shorthand possível:
+       font-style font-variant font-weight font-size/line-height font-family */
+}
+
+/* utilitário para limpar floats */
+.clearfix {
+    clear: both;
+}
+
+/* plano PLUS */
+#plus {
+    background: rgba(213, 255, 220, 0.95);
+}
+
+/* plano FREE (layout invertido) */
+#free {
+    background: rgba(234, 252, 237, 0.95);
+
+    float: right; /* move card para direita */
+
+    border-right: none;
+    border-left: 4px solid #0e4f1f;
+
+    text-align: right;
+}
+
+/* hover específico para free */
+#free:hover,
+#free:active {
+    border-left-color: #ff5454;
+}
+
+/* plano premium com fundo escuro */
+#premium {
+    background: rgba(14, 79, 31, 0.95);
+}
+
+/* título branco no premium */
+#premium .package__title {
+    color: white;
+}
+
+/* subtítulo mais claro no premium */
+#premium .package__subtitle {
+    color: #bbb;
+}
+
+/* telas médias */
+@media (min-width: 40rem) {
+
+    /* limita largura da página */
+    main {
+        max-width: 1500px;
+
+        /* centraliza */
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+/* telas muito grandes */
+@media (min-width: 1500px) {
+
+    /* restaura borda esquerda */
+    .package {
+        border-left: 4px solid #0e4f1f;
+    }
+
+    /* free ganha borda direita */
+    #free {
+        border-right: 4px solid #0e4f1f;
+    }
+
+    /* hover da borda direita */
+    #free:hover,
+    #free:active {
+        border-right-color: #ff5454;
+    }
+}

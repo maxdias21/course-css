@@ -1,0 +1,272 @@
+/* ===== RESET E CONFIGURAÇÕES GERAIS ===== */
+
+* {
+    box-sizing: border-box; /* Inclui padding e border no tamanho total */
+}
+
+body {
+    font-family: "Montserrat", sans-serif; /* Fonte padrão do site */
+    margin: 0; /* Remove margem padrão do navegador */
+}
+
+
+/* ===== PRODUCT OVERVIEW (HERO) ===== */
+
+#product-overview {
+    background: url("freedom.jpg"); /* Imagem de fundo */
+    width: 100%; /* Ocupa toda a largura */
+    height: 528px; /* Altura fixa da seção */
+    padding: 10px; /* Espaçamento interno */
+}
+
+#product-overview h1 {
+    color: white; /* Texto branco sobre a imagem */
+    font-family: "Anton", sans-serif; /* Fonte do título */
+}
+
+
+/* ===== TÍTULOS DE SEÇÃO ===== */
+
+.section-title {
+    color: #2ddf5c; /* Verde padrão do projeto */
+    text-align: center; /* Centraliza o texto */
+}
+
+
+/* ===== PLANOS ===== */
+
+.plan__list {
+    width: 80%; /* Limita largura do conteúdo */
+    margin: auto; /* Centraliza horizontalmente */
+}
+
+.plan {
+    background: #d5ffdc; /* Fundo do card */
+    text-align: center; /* Centraliza texto */
+    padding: 16px; /* Espaçamento interno */
+    margin: 8px; /* Espaçamento externo */
+    display: inline-block; /* Permite ficar lado a lado */
+    width: 30%; /* Três planos por linha */
+    vertical-align: middle; /* Alinha os cards */
+}
+
+
+/* ===== PLANO DESTACADO ===== */
+
+.plan-highlighted {
+    background: #19b84c; /* Fundo verde mais forte */
+    color: white; /* Texto branco */
+    box-shadow: 2px 2px 10px 2px rgb(0, 0, 0, 0.5); /* Sombra */
+}
+
+.plan__annotation {
+    background: white; /* Fundo do selo */
+    color: #19b84c; /* Cor do texto */
+    padding: 8px; /* Espaçamento interno */
+    box-shadow: 2px 2px 10px 2px rgb(0, 0, 0, 0.5); /* Sombra */
+    border-radius: 7px; /* Bordas arredondadas */
+}
+
+
+/* ===== FEATURES DO PLANO ===== */
+
+.plan__features {
+    list-style: none; /* Remove bullets */
+    margin: 0; /* Remove margem */
+    padding: 0; /* Remove padding */
+}
+
+.plan__features li {
+    margin: 8px 0; /* Espaço entre itens */
+}
+
+
+/* ===== TEXTOS DO PLANO ===== */
+
+.plan__title {
+    color: #0e4f1f; /* Cor do título */
+}
+
+.plan__price {
+    color: #ccc; /* Preço em cinza */
+}
+
+.plan--highlighted .plan__price {
+    color: #0e4f1f; /* Preço diferente no plano destaque */
+}
+
+.plan--highlighted .plan__title {
+    color: white; /* Título branco no destaque */
+}
+
+
+/* ===== BOTÕES ===== */
+
+.button {
+    background: #0e4f1f; /* Fundo do botão */
+    color: white; /* Texto branco */
+    font: inherit; /* Usa fonte do elemento pai */
+    border: 1px solid #0e4f1f; /* Borda verde */
+    padding: 8px; /* Espaçamento interno */
+    border-radius: 8px; /* Bordas arredondadas */
+    font-weight: bold; /* Texto em negrito */
+    cursor: pointer; /* Cursor de clique */
+}
+
+.button:hover,
+.button:active {
+    background: white; /* Inverte cores no hover */
+    color: #0e4f1f;
+}
+
+.button:focus {
+    outline: none; /* Remove borda azul ao focar */
+}
+
+
+/* ===== KEY FEATURES ===== */
+
+#key-features {
+    background: #ff1b68; /* Fundo rosa/vermelho */
+    margin-top: 80px; /* Espaço acima da seção */
+    padding: 16px; /* Espaçamento interno */
+}
+
+#key-features .section-title {
+    color: white; /* Título branco */
+    margin: 32px; /* Espaçamento */
+}
+
+
+/* ===== LISTA DE FEATURES ===== */
+
+.key-features__list {
+    list-style: none; /* Remove bullets */
+    margin: 0;
+    padding: 0;
+    text-align: center; /* Centraliza conteúdo */
+}
+
+.key-feature {
+    display: inline-block; /* Layout em colunas */
+    width: 30%; /* Três itens por linha */
+    vertical-align: top; /* Alinha pelo topo */
+}
+
+.key-feature__description {
+    text-align: center; /* Centraliza texto */
+    font-weight: bold; /* Texto em negrito */
+    color: white; /* Texto branco */
+    font-size: 20px; /* Tamanho da fonte */
+}
+
+.key-feature__image {
+    background: #ffcede; /* Fundo do círculo */
+    width: 120px; /* Largura */
+    height: 120px; /* Altura */
+    border: 2px solid #424242; /* Borda */
+    border-radius: 50%; /* Forma circular */
+    margin: auto; /* Centraliza */
+}
+
+
+/* ===== HEADER / NAVBAR ===== */
+
+.main-header {
+    width: 100%; /* Ocupa toda largura */
+    background: #2ddf5c; /* Fundo verde */
+    padding: 8px 16px; /* Espaçamento */
+}
+
+.main-header > div {
+    display: inline-block; /* Logo e menu lado a lado */
+    vertical-align: middle; /* Alinhamento vertical */
+}
+
+.main-header__brand {
+    color: #0e4f1f; /* Cor do logo */
+    text-decoration: none; /* Remove sublinhado */
+    font-weight: bold; /* Negrito */
+    font-size: 22px; /* Tamanho */
+}
+
+
+/* ===== NAVEGAÇÃO ===== */
+
+.main-nav {
+    display: inline-block; /* Fica ao lado do logo */
+    text-align: right; /* Alinha menu à direita */
+    width: calc(100% - 74px); /* Espaço restante */
+    vertical-align: middle;
+}
+
+.main-nav__items {
+    margin: 0;
+    padding: 0;
+    list-style: none; /* Remove bullets */
+}
+
+.main-nav__item {
+    display: inline-block; /* Links lado a lado */
+    margin: 0 16px; /* Espaçamento */
+}
+
+.main-nav__item a {
+    text-decoration: none; /* Remove sublinhado */
+    color: #0e4f1f; /* Cor do link */
+    font-weight: bold;
+    padding: 3px 0;
+}
+
+.main-nav__item a:hover,
+.main-nav__item a:active {
+    color: white; /* Texto branco */
+    border-bottom: 5px solid white; /* Linha inferior */
+}
+
+
+/* ===== BOTÃO CTA DO MENU ===== */
+
+.main-nav__item--cta a {
+    color: white; /* Texto branco */
+    background: #ff1b68; /* Fundo rosa */
+    padding: 8px 16px; /* Espaçamento */
+    border-radius: 8px; /* Bordas arredondadas */
+}
+
+.main-nav__item--cta a:hover,
+.main-nav__item--cta a:active {
+    color: #ff1b68; /* Inverte cores */
+    background: white;
+    border: none;
+}
+
+
+/* ===== FOOTER ===== */
+
+.main-footer {
+    background: black; /* Fundo preto */
+    padding: 32px; /* Espaçamento */
+    margin-top: 48px; /* Distância do conteúdo acima */
+}
+
+.main-footer__links {
+    list-style: none; /* Remove bullets */
+    padding: 0;
+    text-align: center; /* Centraliza links */
+}
+
+.main-footer__link {
+    display: inline-block; /* Links lado a lado */
+    margin: 0 16px;
+}
+
+.main-footer__link a {
+    color: white; /* Texto branco */
+    text-decoration: none;
+}
+
+.main-footer__link a:hover,
+.main-footer__link:active {
+    color: #ccc; /* Cinza no hover */
+}

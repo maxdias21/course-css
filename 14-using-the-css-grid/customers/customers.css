@@ -1,0 +1,103 @@
+/* espaço no topo do main para não colar no header ou no topo da página */
+main {
+  padding-top: 2.5rem;
+}
+
+/* estilo geral de cada testimonial (depoimento) */
+.testimonial {
+  font-size: 1.2rem; /* aumenta um pouco o tamanho do texto */
+}
+
+/* container que envolveria todos os testimonials */
+/* centraliza e limita largura */
+/*
+.testimonial__list {
+  width: 80%;
+  margin: auto;
+}
+*/
+
+/* container da imagem do cliente */
+.testimonial__image-container {
+  width: 100%; /* ocupa toda largura disponível */
+  max-width: 40rem; /* limita o tamanho máximo da imagem */
+  box-shadow: 3px 3px 5px 3px rgba(0,0,0,0.3); /* sombra para dar profundidade */
+}
+
+/* imagem do cliente */
+.testimonial__image {
+  width: 100%; /* imagem se adapta ao container */
+  vertical-align: top; /* remove pequeno espaço que imagens inline podem ter */
+}
+
+/* área que contém nome, subtítulo e texto do depoimento */
+.testimonial__info {
+  text-align: right; /* alinhamento padrão à direita */
+  padding: 0.9rem; /* espaço interno */
+}
+
+/* estilo específico para o segundo cliente */
+#customer-2.testimonial {
+  text-align: right; /* alinha o bloco todo à direita */
+}
+
+/* no segundo cliente o texto fica invertido (layout alternado) */
+#customer-2 .testimonial__info {
+  text-align: left;
+}
+
+/* nome do cliente */
+.testimonial__name {
+  margin: 0.2rem;
+  color: #ff5454; /* cor de destaque */
+  font-size: 2rem; /* nome maior que o resto */
+}
+
+/* subtítulo (ex: empresa ou cargo) */
+.testimonial__subtitle {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #ccc; /* cor mais clara */
+}
+
+/* link dentro do subtítulo */
+.testimonial__subtitle a {
+  color: inherit; /* herda a cor do subtítulo */
+  text-decoration: none; /* remove sublinhado */
+}
+
+/* efeito ao passar mouse ou clicar no link */
+.testimonial__subtitle a:hover,
+.testimonial__subtitle a:active {
+  color: #7a7a7a; /* escurece um pouco */
+}
+
+/* texto do depoimento */
+.testimonial__text {
+  margin: 0.2rem;
+}
+
+/* RESPONSIVIDADE */
+/* quando a tela for maior que 40rem (~640px) */
+@media (min-width: 40rem) {
+
+  /* transforma o layout em flex para colocar imagem e texto lado a lado */
+  .testimonial {
+    margin: 3rem auto; /* espaço vertical e centralização */
+    max-width: 1500px; /* limite de largura */
+    display: flex; /* ativa flexbox */
+    align-items: center; /* alinha verticalmente */
+    justify-content: space-around; /* espaço entre imagem e texto */
+    flex-direction: row; /* coloca os elementos em linha */
+  }
+
+  /* imagem ocupa cerca de 2/3 do espaço */
+  .testimonial__image-container {
+    width: 66%;
+  }
+
+  /* área de texto ocupa o restante */
+  .testimonial__info {
+    width: 30%;
+  }
+}

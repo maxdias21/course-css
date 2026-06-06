@@ -1,0 +1,29 @@
+body {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.container {
+    display: grid;
+    height: 100vh;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: [row-1-start] 7rem [row-1-end row-2-start] calc(100% - 7rem);
+    grid-template-areas: "header header header" " sidebar main  main";
+}
+
+.el1 {
+    background: rgba(255, 154, 72, 0.5);
+    grid-area: sidebar
+}
+
+.el2 {
+    background: rgba(255, 0, 0, 0.5);
+    grid-area: main;
+}
+
+.el3 {
+    background: rgba(0, 128, 0, 0.5);
+    grid-area: header;
+}
+

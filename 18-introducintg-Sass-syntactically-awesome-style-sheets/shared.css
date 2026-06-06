@@ -1,0 +1,351 @@
+/* importa fontes do Google Fonts */
+@import url("https://fonts.googleapis.com/css?family=Roboto:100,400,900");
+@import url("https://fonts.googleapis.com/css?family=Anton");
+@import url("https://fonts.googleapis.com/css?family=Montserrat:400,700");
+
+:root {
+    --dark-green: #0e4f1f;
+    --highlight-color: #ff1b68;
+}
+
+/* faz padding e border entrarem no cálculo do tamanho total do elemento */
+* {
+    box-sizing: border-box;
+}
+
+/* faz o html ocupar toda a altura da janela */
+html {
+    height: 100%;
+}
+
+/* configuração geral da página */
+body {
+    font-family: "Montserrat", sans-serif; /* fonte padrão do site */
+    margin: 0; /* remove margem padrão do navegador */
+
+    display: grid; /* usa grid para estruturar a página */
+    grid-template-rows: 3.5rem auto fit-content(6rem);
+    /* 1ª linha = header
+       2ª linha = conteúdo principal
+       3ª linha = footer com altura baseada no conteúdo */
+
+    height: 100%; /* faz o body ocupar toda a altura disponível */
+
+    grid-template-areas: "header" "main" "footer";
+    /* define nomes das áreas do grid */
+}
+
+/* área principal do conteúdo */
+main {
+    grid-area: main; /* coloca o main na área "main" do grid */
+}
+
+/* fundo escuro que aparece atrás do menu mobile ou modal */
+.backdrop {
+    display: none; /* começa escondido */
+    position: fixed; /* fica fixo cobrindo a tela inteira */
+    opacity: 0; /* começa invisível */
+    top: 0;
+    left: 0;
+    z-index: 100; /* fica acima do conteúdo normal */
+    width: 100vw; /* ocupa toda a largura da tela */
+    height: 100vh; /* ocupa toda a altura da tela */
+    background: rgba(0, 0, 0, 0.5); /* preto com transparência */
+    transition: opacity 0.5s linear; /* anima a opacidade ao aparecer/desaparecer */
+}
+
+/* header principal fixo no topo */
+.main-header {
+    width: 100%; /* ocupa toda a largura */
+    position: fixed; /* fica preso no topo mesmo ao rolar a página */
+    top: 0;
+    left: 0;
+    background: #2ddf5c; /* fundo verde */
+    padding: 0.5rem 1rem; /* espaço interno */
+    z-index: 60; /* fica acima do conteúdo normal */
+}
+
+/* elementos diretos dentro do header ficam lado a lado */
+.main-header > div {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* botão hamburguer do mobile */
+.toggle-button {
+    width: 3rem; /* largura do botão */
+    background: transparent; /* sem fundo */
+    border: none; /* sem borda padrão */
+    cursor: pointer; /* mostra a mãozinha ao passar o mouse */
+    padding-top: 0;
+    padding-bottom: 0;
+    vertical-align: middle;
+}
+
+/* remove outline padrão ao focar
+   visualmente fica limpo, mas em acessibilidade é melhor trocar por um foco customizado */
+.toggle-button:focus {
+    outline: none;
+}
+
+/* cada barrinha do botão hamburguer */
+.toggle-button__bar {
+    width: 100%; /* cada barra ocupa toda a largura do botão */
+    height: 0.2rem; /* altura fininha da barra */
+    background: black; /* cor da barra */
+    display: block; /* cada barra em sua própria linha */
+    margin: 0.6rem 0; /* espaço entre as barras */
+}
+
+/* logo / marca do header */
+.main-header__brand {
+    color: #0e4f1f; /* cor verde escura */
+    text-decoration: none; /* remove sublinhado do link */
+    font-weight: bold; /* deixa o texto em negrito */
+    height: 2.5rem; /* altura da área da logo */
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* faz a imagem da logo acompanhar a altura do container */
+.main-header__brand img {
+    height: 100%;
+}
+
+/* navegação principal começa escondida no mobile */
+.main-nav {
+    display: none;
+}
+
+/* remove bolinhas e espaçamentos padrão da lista */
+.main-nav__items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* itens do menu desktop lado a lado */
+.main-nav__item {
+    display: inline-block;
+    margin: 0 1rem; /* espaço horizontal entre os itens */
+}
+
+/* estilo base dos links do menu desktop e mobile */
+.main-nav__item a,
+.mobile-nav__item a {
+    text-decoration: none; /* remove sublinhado */
+    color: #0e4f1f; /* cor verde escura */
+    font-weight: bold; /* deixa mais destacado */
+    padding: 0.2rem 0; /* pequeno espaço vertical para hover */
+}
+
+/* efeito ao passar mouse ou clicar nos links normais do menu desktop */
+.main-nav__item a:hover,
+.main-nav__item a:active {
+    color: white; /* muda a cor do texto */
+    border-bottom: 5px solid white; /* cria a barrinha embaixo */
+}
+
+/* item CTA (botão de destaque, ex: "Start Hosting") */
+.main-nav__item--cta a,
+.mobile-nav__item--cta a {
+    color: white; /* texto branco */
+    background: var(--highlight-color); /* fundo rosa/vermelho */
+    padding: 0.5rem 1rem; /* mais espaço para parecer botão */
+    border-radius: 8px; /* cantos arredondados */
+}
+
+/* hover do CTA */
+.main-nav__item--cta a:hover,
+.main-nav__item--cta a:active,
+.mobile-nav__item--cta a:hover,
+.mobile-nav__item--cta a:active {
+    color: var(--highlight-color); /* inverte a cor do texto */
+    background: white; /* fundo branco */
+    border: none; /* garante que não apareça borda inferior do hover normal */
+}
+
+/* aplica uma animação chamativa no item de destaque do menu */
+.main-nav__item--cta {
+    animation: wiggle 200ms 2s 8 ease-out forwards;
+    /* nome da animação | duração | delay | repetições | suavização | mantém estado final */
+}
+
+/* breakpoint: a partir de 40rem vira layout desktop */
+@media (min-width: 40rem) {
+    /* esconde botão hamburguer */
+    .toggle-button {
+        display: none;
+    }
+
+    /* mostra menu principal no desktop */
+    .main-nav {
+        display: inline-block;
+        text-align: right; /* alinha os links à direita */
+
+        /* ocupa o restante da largura do header,
+           descontando o espaço aproximado da logo/botão */
+        width: calc(100% - 44px);
+        vertical-align: middle;
+    }
+}
+
+/* footer principal */
+.main-footer {
+    background: black; /* fundo preto */
+    padding: 2rem; /* espaço interno */
+    margin-top: 3rem; /* distância em relação ao conteúdo acima */
+    grid-area: footer; /* coloca o footer na área "footer" do grid */
+}
+
+/* links do footer:
+   no mobile ficam em coluna */
+.main-footer__links {
+    list-style: none; /* remove bolinhas */
+    margin: 0;
+    padding: 0;
+    display: flex; /* usa flexbox */
+    flex-direction: column; /* empilha os links */
+    align-items: center; /* centraliza horizontalmente */
+    justify-content: center; /* centraliza no eixo principal */
+}
+
+/* espaço entre links do footer */
+.main-footer__link {
+    margin: 0.5rem 0;
+}
+
+/* estilo dos links do footer */
+.main-footer__link a {
+    color: white; /* texto branco */
+    text-decoration: none; /* remove sublinhado */
+}
+
+/* hover dos links do footer */
+.main-footer__link a:hover,
+.main-footer__link a:active {
+    color: #ccc; /* clareia um pouco no hover */
+}
+
+/* menu lateral mobile */
+.mobile-nav {
+    display: none; /* começa escondido */
+    position: fixed; /* fica fixo na tela */
+    z-index: 101; /* acima do backdrop e do header */
+    top: 0;
+    left: 0;
+    background: white; /* fundo branco */
+    width: 80%; /* ocupa 80% da largura da tela */
+    height: 100vh; /* ocupa a altura inteira da tela */
+}
+
+/* lista do menu mobile centralizada verticalmente */
+.mobile-nav__items {
+    width: 90%; /* não encosta nas bordas */
+    height: 100%;
+    list-style: none; /* remove bolinhas */
+    padding: 0;
+    text-align: center; /* centraliza o texto */
+
+    display: flex;
+    flex-direction: column; /* itens empilhados */
+    align-items: center; /* centraliza horizontalmente */
+    justify-content: center; /* centraliza verticalmente */
+}
+
+/* espaçamento entre itens do menu mobile */
+.mobile-nav__item {
+    margin: 1rem 0;
+}
+
+/* links maiores no mobile para facilitar o toque */
+.mobile-nav__item a {
+    font-size: 1.5rem;
+}
+
+/* botão genérico reutilizável */
+.button {
+    background: var(--dark-green); /* fundo verde escuro */
+    color: white; /* texto branco */
+    font: inherit; /* herda a fonte do elemento pai */
+    border: 1.5px solid var(--dark-green); /* borda da mesma cor do fundo */
+    padding: 0.5rem; /* espaço interno */
+    border-radius: 8px; /* arredonda os cantos */
+    font-weight: bold; /* destaca o texto */
+    cursor: pointer; /* mostra mãozinha */
+}
+
+/* hover / active do botão */
+.button:hover,
+.button:active {
+    background: white; /* inverte o fundo */
+    color: #0e4f1f; /* inverte a cor do texto */
+}
+
+/* remove outline padrão
+   melhor substituir por um foco customizado do que apenas remover */
+.button:focus {
+    outline: none;
+}
+
+/* estado desabilitado do botão */
+.button[disabled] {
+    cursor: not-allowed; /* mostra que não pode clicar */
+    border: #a1a1a1; /* borda cinza */
+    background: #ccc; /* fundo cinza claro */
+    color: #a1a1a1; /* texto cinza */
+}
+
+/* classe utilitária usada via JS para abrir elementos escondidos
+   o !important garante que sobrescreva display:none */
+.open {
+    display: block !important; /* força o elemento a aparecer */
+    opacity: 1 !important; /* deixa totalmente visível */
+    transform: translateY(0) !important; /* leva para a posição final */
+}
+
+/* footer no desktop: links lado a lado */
+@media (min-width: 40rem) {
+    .main-footer__link {
+        display: inline-block; /* coloca os links lado a lado */
+        margin: 0 1rem; /* espaço horizontal entre eles */
+    }
+
+    .main-footer__links {
+        flex-direction: row; /* muda de coluna para linha */
+        justify-content: center; /* centraliza o grupo */
+    }
+}
+
+/* animação que faz o item CTA "balançar" */
+@keyframes wiggle {
+    0% {
+        transform: rotateZ(0deg);
+        /* começa reto */
+    }
+
+    50% {
+        transform: rotateZ(-10deg);
+        /* balança para um lado */
+    }
+
+    100% {
+        transform: rotateZ(10deg);
+        /* termina balançando para o outro lado */
+    }
+}
+
+/*
+versão alternativa mais simples da mesma animação:
+ela vai direto de um ângulo para o outro
+
+@keyframes wiggle {
+    from {
+        transform: rotateZ(-10deg);
+    }
+
+    to {
+        transform: rotateZ(10deg);
+    }
+}
+*/

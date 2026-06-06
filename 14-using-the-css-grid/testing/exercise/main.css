@@ -1,0 +1,79 @@
+.container {
+    /* Define que este elemento é um contêiner Grid. Seus filhos diretos se tornam "grid items". */
+    display: grid;
+
+    /* Cria um espaçamento de 10px entre as linhas e colunas (os "corredores" da grade). */
+    gap: 10px;
+
+    grid-column-gap: 10px;
+
+    /* Código comentado: Seria uma forma de criar 4 colunas com larguras fixas e relativas diferentes. */
+    /* grid-template-columns: 200px 5rem 20% auto; */
+
+    /* Cria 4 colunas de tamanhos exatamente iguais.
+       "1fr" significa "1 fraction" (1 fração do espaço disponível). */
+    grid-template-columns: repeat(4, 1fr);
+
+    /* Define 3 linhas e dá NOMES para as linhas de grade (entre colchetes []), o que ajuda muito na organização:
+       - Linha 1: Começa em [row-1-start], tem altura de 6.5rem, termina em [row-1-end].
+       - O final da Linha 1 é também o começo da Linha 2 [row-2-start].
+       - Linha 2: Tem altura flexível (mínimo de 10px, máximo de 400px), termina em [row-2-end].
+       - Linha 3: Começa em [row-3-start], tem altura fixa de 100px, termina em [row-3-end]. */
+    grid-template-rows: [row-1-start] 6.5rem [row-1-end row-2-start] minmax(10px, 400px) [row-2-end row-3-start] 100px [row-3-end];
+}
+
+.el1 {
+    /* Fundo laranja semitransparente (o 0.5 no final é a opacidade) */
+    background: rgba(255, 154, 72, 0.5);
+
+    /* DICA DE OURO: Usar start: 1 e end: -1 faz o elemento ocupar a linha inteira,
+       de ponta a ponta. O "-1" significa "a última linha da grade". */
+    grid-column-start: 1;
+    grid-column-end: -1;
+}
+
+.el2 {
+    /* Fundo vermelho semitransparente */
+    background: rgba(255, 0, 0, 0.5);
+
+    /* Código comentado: Seria o jeito tradicional de dizer "comece na linha horizontal 2 e vá até a 3" */
+    /* grid-row-start: 2;
+    grid-row-end: 3; */
+
+    /* Usa os NOMES definidos lá no contêiner. Começa na linha nomeada "row-2-start"
+       e o "span 1" significa que ele vai ocupar/expandir por 1 linha de altura. */
+    grid-row: row-2-start / span 1;
+
+    /* Atalho para colunas: Começa na linha vertical 1 e termina na linha vertical 2 (ocupa a 1ª coluna). */
+    grid-column: 1 / 2;
+}
+
+.el3 {
+    /* Fundo verde semitransparente */
+    background: rgba(0, 128, 0, 0.5);
+
+    /* Diz para começar na linha vertical 2 e ir até a 5 (ou seja, ocupa as colunas 2, 3 e 4).
+       ATENÇÃO: Essa regra será substituída/sobrescrita pela propriedade 'grid-area' abaixo! */
+    grid-column: 2 / 5;
+
+    /* Empurra o conteúdo 100px para a direita dentro da área que ele ocupa. */
+    margin-left: 100px;
+
+    /* SUPER ATALHO: grid-area define linha e coluna ao mesmo tempo!
+       A ordem é: row-start / column-start / row-end / column-end
+       1. row-1-start: Começa na linha horizontal inicial.
+       2. 2: Começa na linha vertical 2.
+       3. row-2-end: Termina no final da segunda linha horizontal (ocupa a linha 1 e 2 de altura).
+       4. span 3: Expande por 3 colunas de largura (o que equivale a ir da linha 2 até a 5). */
+    grid-area: row-1-start / 2 / row-2-end / span 3;
+}
+
+.el4 {
+    /* Fundo azul semitransparente */
+    background: rgba(0, 4, 255, 0.5);
+
+    /* Igual ao .el1, vai ocupar todas as colunas de ponta a ponta na linha em que cair
+       (como não especificamos a linha, ele cairá na próxima disponível, que é a linha 3). */
+    grid-column-start: 1;
+    grid-column-end: -1;
+}

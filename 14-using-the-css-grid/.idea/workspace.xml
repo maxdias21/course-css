@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="ddbee85e-faba-4587-a346-f95cb3a3a440" name="Changes" comment="" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="JavaScript File" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 0
+}</component>
+  <component name="ProjectId" id="39TVCdZnIP58MBtXuMBvy8cueh9" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "javascript.preferred.runtime.type.id": "node",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "C:/Users/maxdi/Downloads/Curso CSS/14.using-the-css-grid",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "to.speed.mode.migration.done": "true",
+    "vue.rearranger.settings.migration": "true"
+  }
+}]]></component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\maxdi\Downloads\Curso CSS\14.using-the-css-grid\testing2" />
+      <recent name="C:\Users\maxdi\Downloads\Curso CSS\14.using-the-css-grid\testing\exercise-2" />
+      <recent name="C:\Users\maxdi\Downloads\Curso CSS\14.using-the-css-grid\testing" />
+      <recent name="C:\Users\maxdi\Downloads\Curso CSS\13.adding-flexbox-to-our-projet" />
+      <recent name="C:\Users\maxdi\Downloads\Curso CSS\13.adding-flexbox-to-our-projet\example" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\maxdi\Downloads\Curso CSS\14.using-the-css-grid\testing\exercise" />
+    </key>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-js-predefined-d6986cc7102b-9b0f141eb926-JavaScript-WS-253.29346.242" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="ddbee85e-faba-4587-a346-f95cb3a3a440" name="Changes" comment="" />
+      <created>1770719920757</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1770719920757</updated>
+      <workItem from="1770719921835" duration="2421000" />
+      <workItem from="1770891556204" duration="1803000" />
+      <workItem from="1771091269846" duration="5521000" />
+      <workItem from="1771100797799" duration="3153000" />
+      <workItem from="1771158918031" duration="7003000" />
+      <workItem from="1771185409705" duration="597000" />
+      <workItem from="1771193818514" duration="1767000" />
+      <workItem from="1771234329455" duration="4078000" />
+      <workItem from="1771346395206" duration="789000" />
+      <workItem from="1771347644824" duration="7265000" />
+      <workItem from="1771776270332" duration="1480000" />
+      <workItem from="1771783924154" duration="4229000" />
+      <workItem from="1771797610030" duration="2329000" />
+      <workItem from="1772314245351" duration="4641000" />
+      <workItem from="1772383794879" duration="551000" />
+      <workItem from="1772384567147" duration="7984000" />
+      <workItem from="1772925972559" duration="1516000" />
+      <workItem from="1772970465889" duration="3990000" />
+      <workItem from="1772996798393" duration="899000" />
+      <workItem from="1773000341862" duration="3253000" />
+      <workItem from="1773136319738" duration="4330000" />
+      <workItem from="1773522780026" duration="8877000" />
+      <workItem from="1773576822839" duration="9862000" />
+      <workItem from="1773916400096" duration="595000" />
+      <workItem from="1773998428743" duration="538000" />
+      <workItem from="1773998991101" duration="20000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>

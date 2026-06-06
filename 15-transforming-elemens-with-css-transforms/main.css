@@ -1,0 +1,355 @@
+/* =========================================================
+   HERO / SEÇÃO PRINCIPAL
+   ========================================================= */
+
+/* seção principal do produto */
+#product-overview {
+    /* background com 3 camadas:
+       1) gradient escuro por cima da imagem
+       2) imagem principal
+       3) cor fallback caso a imagem não carregue */
+    background: linear-gradient(to top, rgba(80, 68, 18, 0.6) 10%, transparent),
+    url("images/freedom.jpg") center/cover no-repeat border-box,
+    #ff1b68;
+
+    width: 100vw; /* ocupa 100% da largura da viewport (tela) */
+    height: 33vh; /* altura proporcional à altura da tela */
+
+    position: relative;
+    /* importante:
+       cria um contexto para elementos com position: absolute dentro dele.
+       Assim, o h1 será posicionado em relação a essa seção, e não à página toda */
+}
+
+/* título dentro da hero */
+#product-overview h1 {
+    color: white; /* texto branco para contrastar com o fundo */
+    font-family: "Anton", sans-serif; /* fonte destacada para título */
+
+    position: absolute;
+    /* tira o h1 do fluxo normal e permite posicionar manualmente */
+
+    bottom: 5%;
+    /* deixa o título perto da parte inferior da hero */
+
+    left: 3%;
+    /* empurra um pouco da esquerda para dentro */
+
+    font-size: 1.6rem; /* tamanho inicial do título */
+}
+
+/* =========================================================
+   RESPONSIVO PARA TELAS MAIORES
+   ========================================================= */
+
+@media (min-width: 40rem) and (min-height: 40rem) {
+
+    #product-overview {
+        height: 40vh;
+        /* em telas maiores, aumenta a altura da seção hero */
+
+        background-position: 50% 25%;
+        /* ajusta o enquadramento da imagem
+           para mostrar uma parte mais interessante dela */
+    }
+
+    #product-overview h1 {
+        font-size: 3rem;
+        /* aumenta o título em telas maiores */
+    }
+}
+
+/* =========================================================
+   TÍTULOS DE SEÇÃO
+   ========================================================= */
+
+.section-title {
+    color: #2ddf5c; /* verde padrão para títulos */
+    text-align: center; /* centraliza horizontalmente o texto */
+}
+
+/* =========================================================
+   CARDS DE PLANOS
+   ========================================================= */
+
+.plan {
+    background: #d5ffdc; /* fundo verde claro */
+
+    text-align: center; /* centraliza texto dentro do card */
+
+    padding: 1rem; /* espaço interno */
+    margin: 0.5rem 0; /* espaço externo em cima e embaixo */
+
+    width: 100%; /* no mobile ocupa a largura toda */
+
+    display: flex;
+    /* transforma o card em flex container */
+
+    flex-direction: column;
+    /* organiza os filhos em coluna (um embaixo do outro) */
+
+    justify-content: space-between;
+    /* distribui os elementos verticalmente,
+       ajudando a ocupar melhor a altura do card */
+}
+
+/* card de plano destacado */
+.plan--highlighted {
+    background: #19b84c; /* fundo mais forte para destacar */
+    color: white; /* texto branco para contraste */
+
+    box-shadow: 2px 2px 2px 2px rgba(0, 0, 0, 0.6);
+    /* sombra para dar efeito de profundidade */
+
+    z-index: 50;
+    /* deixa esse card acima de outros elementos, se houver sobreposição */
+}
+
+/* etiqueta tipo "recommended" ou "best value" */
+.plan__annotation {
+    background: white; /* fundo branco para chamar atenção */
+    color: #19b84c; /* cor que combina com o plano destacado */
+
+    padding: 0.5rem; /* espaço interno */
+
+    box-shadow: 2px 2px 2px 2px rgba(0, 0, 0, 0.5);
+    /* sombra para parecer uma tag destacada */
+
+    border-radius: 8px; /* arredonda os cantos */
+}
+
+/* título do plano */
+.plan__title {
+    color: #0e4f1f; /* verde escuro */
+}
+
+/* preço do plano */
+.plan__price {
+    color: #858585; /* cinza para diferenciar do título */
+}
+
+/* quando o plano está destacado, muda as cores dos textos internos */
+.plan--highlighted .plan__title {
+    color: white;
+}
+
+.plan--highlighted .plan__price {
+    color: #0e4f1f;
+}
+
+/* lista de benefícios/features do plano */
+.plan__features {
+    list-style: none;
+    /* remove as bolinhas padrão da ul */
+
+    margin: 0;
+    padding: 0;
+    /* remove espaçamentos padrão da lista */
+}
+
+/* item individual da lista */
+.plan__feature {
+    margin: 0.5rem 0; /* separa os itens verticalmente */
+}
+
+/* =========================================================
+   RESPONSIVO DOS PLANOS
+   ========================================================= */
+
+@media (min-width: 40rem) {
+
+    .plan__list {
+        width: 100%;
+
+        display: flex;
+        /* coloca os cards lado a lado */
+
+        justify-content: center;
+        /* centraliza horizontalmente os cards */
+
+        align-items: center;
+        /* alinha os cards verticalmente no mesmo eixo */
+    }
+
+    .plan {
+        display: inline-block;
+        /* permite comportamento mais parecido com bloco em linha
+           embora aqui o mais importante já venha do flex do pai */
+
+        width: 30%;
+        /* cada card tenta ocupar 30% da largura */
+
+        vertical-align: middle;
+        /* alinhamento vertical (mais útil com inline-block) */
+
+        min-width: 13rem;
+        /* impede que o card fique estreito demais */
+
+        max-width: 25rem;
+        /* impede que o card fique largo demais */
+    }
+
+    .plan--highlighted {
+        box-shadow: 2px 2px 2px 2px rgba(0, 0, 0, 0.5);
+        /* leve ajuste na sombra */
+    }
+}
+
+/* =========================================================
+   SEÇÃO DE FEATURES
+   ========================================================= */
+
+#key-features {
+    background: #ff1b68; /* fundo rosa/vermelho */
+    margin-top: 5rem; /* separa da seção anterior */
+    padding: 1rem; /* espaço interno */
+}
+
+#key-features .section-title {
+    color: white; /* título branco nesta seção */
+    margin: 2rem; /* espaço ao redor do título */
+}
+
+/* lista de features */
+.key-feature__list {
+    list-style: none; /* remove bullets */
+
+    margin: 0;
+    padding: 0;
+    /* remove espaços padrão */
+
+    text-align: center; /* centraliza conteúdo inline */
+}
+
+/* círculo do ícone */
+.key-feature__image {
+    background: #ffcede; /* fundo claro */
+
+    width: 128px;
+    height: 128px;
+    /* define um quadrado */
+
+    border: 2px solid #424242; /* borda escura */
+
+    border-radius: 50%;
+    /* transforma o quadrado em círculo */
+
+    margin: auto;
+    /* centraliza horizontalmente o bloco */
+
+    padding: 1.5rem;
+    /* espaço interno para o ícone não encostar nas bordas */
+}
+
+/* descrição da feature */
+.key-feature__description {
+    text-align: center; /* centraliza o texto */
+
+    font-weight: bold; /* deixa em negrito */
+
+    color: white; /* branco para contrastar com o fundo */
+
+    font-size: 1.2rem; /* aumenta um pouco o tamanho */
+}
+
+/* =========================================================
+   RESPONSIVO DAS FEATURES
+   ========================================================= */
+
+@media (min-width: 40rem) {
+
+    .key-feature {
+        width: 30%; /* cada feature ocupa parte da linha */
+        max-width: 25rem; /* limita crescimento */
+        vertical-align: top; /* alinha pelo topo */
+    }
+
+    .key-feature__list {
+        display: flex;
+        /* coloca as features lado a lado */
+
+        justify-content: center;
+        /* centraliza o grupo de features */
+    }
+}
+
+/* =========================================================
+   MODAL / POPUP
+   ========================================================= */
+
+.modal {
+    position: fixed;
+    /* fixa o modal na tela, mesmo se rolar a página */
+
+    display: none;
+    /* escondido por padrão */
+
+    z-index: 200;
+    /* fica acima de quase tudo */
+
+    top: 20%;
+    left: 30%;
+    /* posiciona o modal mais ou menos no centro da tela */
+
+    width: 40%;
+    /* largura relativa à viewport */
+
+    background: white; /* fundo branco */
+
+    padding: 1rem; /* espaço interno */
+
+    border: 1px solid #ccc; /* borda leve */
+
+    box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+    /* sombra para destacar o popup */
+}
+
+/* título do modal */
+.modal__title {
+    text-align: center; /* centraliza o título */
+    margin: 0 0 1rem 0; /* tira margem de cima e deixa só embaixo */
+}
+
+/* área dos botões */
+.modal__actions {
+    text-align: center; /* centraliza os botões horizontalmente */
+}
+
+/* botão padrão do modal */
+.modal__action {
+    border: 1px solid #0e4f1f; /* borda verde */
+    background: #0e4f1f; /* fundo verde */
+
+    text-decoration: none;
+    /* remove sublinhado se for link */
+
+    color: white; /* texto branco */
+
+    font: inherit;
+    /* herda a fonte do elemento pai */
+
+    padding: 0.5rem 1rem; /* espaço interno do botão */
+
+    cursor: pointer;
+    /* mostra mãozinha ao passar o mouse */
+}
+
+/* efeito ao passar mouse ou clicar */
+.modal__action:hover,
+.modal__action:active {
+    background: #2ddf5c; /* verde mais claro */
+    border-color: #2ddf5c; /* borda acompanha */
+}
+
+/* botão negativo / cancelar / excluir */
+.modal__action--negative {
+    background: red; /* vermelho = ação de risco/cancelamento */
+    border-color: red;
+}
+
+/* hover do botão negativo */
+.modal__action--negative:hover,
+.modal__action--negative:active {
+    background: #ff5454; /* vermelho mais claro */
+    border-color: #ff5454;
+}

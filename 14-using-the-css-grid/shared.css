@@ -1,0 +1,293 @@
+/* importa fontes do Google Fonts */
+@import url("https://fonts.googleapis.com/css?family=Roboto:100,400,900");
+@import url("https://fonts.googleapis.com/css?family=Anton");
+@import url("https://fonts.googleapis.com/css?family=Montserrat:400,700");
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    height: 100%;
+}
+
+body {
+    font-family: "Montserrat", sans-serif;
+    margin: 0;
+    display: grid;
+    grid-template-rows: 3.5rem auto fit-content(6rem);
+    height: 100%;
+    grid-template-areas: "header" "main" "footer";
+
+}
+
+
+main {
+    grid-area: main;
+}
+
+.backdrop {
+    position: fixed;
+    display: none;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+}
+
+/* header principal fixo no topo */
+.main-header {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #2ddf5c;
+    padding: 0.5rem 1rem;
+    z-index: 60;
+}
+
+/* elementos diretos dentro do header ficam lado a lado */
+.main-header > div {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* botão hamburguer do mobile */
+.toggle-button {
+    width: 3rem;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding-top: 0;
+    padding-bottom: 0;
+    vertical-align: middle;
+}
+
+/* remove outline padrão ao focar
+   visualmente fica limpo, mas em acessibilidade costuma ser melhor substituir por outro foco visível */
+.toggle-button:focus {
+    outline: none;
+}
+
+/* cada barrinha do botão hamburguer */
+.toggle-button__bar {
+    width: 100%;
+    height: 0.2rem;
+    background: black;
+    display: block;
+    margin: 0.6rem 0;
+}
+
+/* logo / marca do header */
+.main-header__brand {
+    color: #0e4f1f;
+    text-decoration: none;
+    font-weight: bold;
+    height: 2.5rem;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* faz a imagem da logo acompanhar a altura do container */
+.main-header__brand img {
+    height: 100%;
+}
+
+/* navegação principal começa escondida no mobile */
+.main-nav {
+    display: none;
+}
+
+/* remove bullets e espaçamentos da lista */
+.main-nav__items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* itens do menu desktop lado a lado */
+.main-nav__item {
+    display: inline-block;
+    margin: 0 1rem;
+}
+
+/* estilo base dos links do menu desktop e mobile */
+.main-nav__item a,
+.mobile-nav__item a {
+    text-decoration: none;
+    color: #0e4f1f;
+    font-weight: bold;
+    padding: 0.2rem 0;
+}
+
+/* hover/active dos links normais do menu desktop */
+.main-nav__item a:hover,
+.main-nav__item a:active {
+    color: white;
+    border-bottom: 5px solid white;
+}
+
+/* item CTA (botão de destaque, ex: "Start Hosting") */
+.main-nav__item--cta a,
+.mobile-nav__item--cta a {
+    color: white;
+    background: #ff1b68;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+}
+
+/* hover do CTA */
+.main-nav__item--cta a:hover,
+.main-nav__item--cta a:active,
+.mobile-nav__item--cta a:hover,
+.mobile-nav__item--cta a:active {
+    color: #ff1b68;
+    background: white;
+    border: none;
+}
+
+/* breakpoint: a partir de 40rem vira layout desktop */
+@media (min-width: 40rem) {
+    /* esconde botão hamburguer */
+    .toggle-button {
+        display: none;
+    }
+
+    /* mostra menu principal no desktop */
+    .main-nav {
+        display: inline-block;
+        text-align: right;
+
+        /* ocupa o restante da largura do header,
+           descontando o espaço aproximado da logo/botão */
+        width: calc(100% - 44px);
+        vertical-align: middle;
+    }
+}
+
+/* footer principal */
+.main-footer {
+    background: black;
+    padding: 2rem;
+    margin-top: 3rem;
+    grid-area: footer;
+}
+
+/* links do footer:
+   no mobile ficam em coluna */
+.main-footer__links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* espaço entre links do footer */
+.main-footer__link {
+    margin: 0.5rem 0;
+}
+
+/* estilo dos links do footer */
+.main-footer__link a {
+    color: white;
+    text-decoration: none;
+}
+
+/* hover dos links do footer */
+.main-footer__link a:hover,
+.main-footer__link a:active {
+    color: #ccc;
+}
+
+/* menu lateral mobile */
+.mobile-nav {
+    display: none;
+    position: fixed;
+    z-index: 101; /* acima do backdrop e do header */
+    top: 0;
+    left: 0;
+    background: white;
+    width: 80%;
+    height: 100vh;
+}
+
+/* lista do menu mobile centralizada verticalmente */
+.mobile-nav__items {
+    width: 90%;
+    height: 100%;
+    list-style: none;
+    padding: 0;
+    text-align: center;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* espaçamento entre itens do menu mobile */
+.mobile-nav__item {
+    margin: 1rem 0;
+}
+
+/* links maiores no mobile para facilitar toque */
+.mobile-nav__item a {
+    font-size: 1.5rem;
+}
+
+/* botão genérico reutilizável */
+.button {
+    background: #0e4f1f;
+    color: white;
+    font: inherit;
+    border: 1.5px solid #0e4f1f;
+    padding: 0.5rem;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* hover / active do botão */
+.button:hover,
+.button:active {
+    background: white;
+    color: #0e4f1f;
+}
+
+/* remove outline padrão
+   de novo: melhor substituir por foco customizado do que remover puro */
+.button:focus {
+    outline: none;
+}
+
+/* estado desabilitado do botão */
+.button[disabled] {
+    cursor: not-allowed;
+    border: #a1a1a1;
+    background: #ccc;
+    color: #a1a1a1;
+}
+
+/* classe utilitária usada via JS para abrir elementos escondidos
+   o !important garante que sobrescreva display:none */
+.open {
+    display: block !important;
+}
+
+/* footer no desktop: links lado a lado */
+@media (min-width: 40rem) {
+    .main-footer__link {
+        display: inline-block;
+        margin: 0 1rem;
+    }
+
+    .main-footer__links {
+        flex-direction: row;
+        justify-content: center;
+    }
+}

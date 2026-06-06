@@ -1,0 +1,17 @@
+.box {
+    padding: 10px;
+    margin: 10px 5px 8px 6px;
+    border: 1px solid red;
+    font-weight: bold;
+    height: 300px;
+    width: 50%;
+    display: inline;
+}
+
+.box1 {
+    visibility: hidden;
+}
+
+.box:last-of-type:hover {
+    background: green;
+}

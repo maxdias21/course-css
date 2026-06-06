@@ -1,0 +1,282 @@
+/* =========================================================
+   FONTES LOCAIS
+   ========================================================= */
+
+/* carrega a versão regular da fonte local */
+@font-face {
+    font-family: "AnonymousPro";
+    src: url("anonymousPro-Regular.ttf") format("truetype");
+}
+
+/* carrega a versão bold da mesma fonte */
+@font-face {
+    font-family: "AnonymousPro";
+    src: url("anonymousPro-Bold.ttf");
+    font-weight: 700;
+}
+
+/* =========================================================
+   ESTRUTURA PRINCIPAL
+   ========================================================= */
+
+/* adiciona espaço no topo do conteúdo principal
+   para ele não ficar grudado em um header fixo */
+main {
+    padding-top: 2rem;
+}
+
+/* =========================================================
+   FUNDO DA PÁGINA
+   ========================================================= */
+
+/* imagem de fundo fixa da página inteira */
+.background {
+    background: url("../images/plans-background.jpg") center/cover;
+    /* center = centraliza a imagem
+       cover = faz a imagem cobrir toda a área */
+
+    filter: grayscale(40%);
+    /* aplica efeito de escala de cinza em 40% */
+
+    width: 100vw;
+    height: 100vh;
+    /* ocupa toda a largura e altura da viewport */
+
+    position: fixed;
+    /* deixa o fundo fixo na tela */
+
+    z-index: -1;
+    /* coloca o fundo atrás dos outros elementos */
+}
+
+/* =========================================================
+   CARD / BLOCO DE PLANO
+   ========================================================= */
+
+/* card principal de cada plano */
+.package {
+    width: 80%;
+    /* ocupa 80% da largura disponível */
+
+    margin: 1rem 0;
+    /* espaçamento externo em cima e embaixo */
+
+    border: 4px solid #0e4f1f;
+    /* borda verde escura ao redor */
+
+    border-left: none;
+    /* remove a borda da esquerda para criar estilo diferente */
+
+    position: relative;
+    /* necessário para elementos filhos com position: absolute
+       serem posicionados em relação ao card */
+
+    overflow: hidden;
+    /* esconde qualquer conteúdo que ultrapasse a caixa,
+       útil para a badge rotacionada não vazar demais */
+}
+
+/* efeito visual quando passa o mouse ou toca/clica */
+.package:hover,
+.package:active {
+    box-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    /* adiciona sombra para dar destaque */
+
+    border-color: #ff5454;
+    /* muda a borda para vermelho */
+}
+
+/* =========================================================
+   LINK INTERNO DO CARD
+   ========================================================= */
+
+/* faz o link ocupar o card inteiro */
+.package a {
+    text-decoration: none;
+    /* remove sublinhado padrão */
+
+    color: inherit;
+    /* usa a cor do elemento pai */
+
+    display: block;
+    /* transforma o link em bloco para ocupar área toda */
+
+    padding: 2rem;
+    /* espaço interno para o conteúdo não colar nas bordas */
+}
+
+/* =========================================================
+   BADGE / ETIQUETA DO CANTO
+   ========================================================= */
+
+/* etiqueta no canto do card */
+.package__badge {
+    position: absolute;
+    /* tira do fluxo normal e permite posicionamento livre */
+
+    top: 0;
+    right: 0;
+    /* coloca no canto superior direito do card */
+
+    margin: 0;
+    /* remove margem padrão */
+
+    font-size: 0.8rem;
+    /* tamanho menor para parecer etiqueta */
+
+    color: white;
+    background: #ff5454;
+    /* texto branco em fundo vermelho */
+
+    padding: 0.5rem;
+    /* espaço interno da badge */
+
+    /* versão longa:
+       transform: rotate(45deg) translateX(3.5rem) translateY(-1rem); */
+
+    transform: rotate(45deg) translate(3.5rem, -1rem);
+    /* rotate(45deg) = gira a badge 45 graus
+       translate(3.5rem, -1rem) = move ela para a direita e para cima
+       depois do giro, para encaixar melhor no canto */
+
+    transform-origin: center;
+    /* define o centro como ponto de transformação */
+
+    width: 12rem;
+    /* largura fixa da etiqueta */
+
+    text-align: center;
+    /* centraliza o texto dentro da badge */
+}
+
+/* =========================================================
+   TÍTULOS E INFORMAÇÕES DO PLANO
+   ========================================================= */
+
+/* subtítulo do plano */
+.package__subtitle {
+    color: #979797;
+    /* cinza para dar menos destaque que o título principal */
+}
+
+/* caixa com informações extras do plano */
+.package__info {
+    padding: 1rem;
+    /* espaço interno */
+
+    border: 1px solid #0e4f1f;
+    /* borda verde escura */
+
+    color: #0e4f1f;
+    /* texto verde escuro */
+
+    background: white;
+    /* fundo branco para destacar do card */
+
+    font-size: 1.2rem;
+    /* aumenta o texto um pouco */
+
+    /* shorthand possível de font:
+       font-style font-variant font-weight font-size/line-height font-family */
+}
+
+/* =========================================================
+   CLEARFIX / LIMPEZA DE FLOAT
+   ========================================================= */
+
+/* usado para "limpar" elementos com float
+   e impedir que o próximo suba ao lado deles */
+.clearfix {
+    clear: both;
+}
+
+/* =========================================================
+   VARIAÇÕES DE PLANOS
+   ========================================================= */
+
+/* plano PLUS */
+#plus {
+    background: rgba(213, 255, 220, 0.95);
+    /* fundo verde claro com transparência leve */
+}
+
+/* plano FREE */
+#free {
+    background: rgba(234, 252, 237, 0.95);
+    /* fundo ainda mais claro */
+
+    float: right;
+    /* joga o card para a direita */
+
+    border-right: none;
+    /* remove borda da direita */
+
+    border-left: 4px solid #0e4f1f;
+    /* coloca borda do lado esquerdo no lugar */
+
+    text-align: right;
+    /* alinha o texto à direita */
+}
+
+/* hover específico do free */
+#free:hover,
+#free:active {
+    border-left-color: #ff5454;
+    /* ao passar mouse, muda a borda esquerda para vermelho */
+}
+
+/* plano premium */
+#premium {
+    background: rgba(14, 79, 31, 0.95);
+    /* fundo verde escuro */
+}
+
+/* título do premium fica branco */
+#premium .package__title {
+    color: white;
+}
+
+/* subtítulo do premium fica cinza claro */
+#premium .package__subtitle {
+    color: #bbb;
+}
+
+/* =========================================================
+   RESPONSIVIDADE — TELAS MÉDIAS
+   ========================================================= */
+
+@media (min-width: 40rem) {
+
+    /* limita a largura máxima do conteúdo */
+    main {
+        max-width: 1500px;
+        /* evita que o conteúdo fique largo demais em telas grandes */
+
+        margin-left: auto;
+        margin-right: auto;
+        /* centraliza o bloco horizontalmente */
+    }
+}
+
+/* =========================================================
+   RESPONSIVIDADE — TELAS MUITO GRANDES
+   ========================================================= */
+
+@media (min-width: 1500px) {
+
+    /* devolve a borda esquerda nos cards */
+    .package {
+        border-left: 4px solid #0e4f1f;
+    }
+
+    /* o plano free também ganha borda direita */
+    #free {
+        border-right: 4px solid #0e4f1f;
+    }
+
+    /* no hover, a borda direita do free também fica vermelha */
+    #free:hover,
+    #free:active {
+        border-right-color: #ff5454;
+    }
+}

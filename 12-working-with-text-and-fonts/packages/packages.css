@@ -1,0 +1,142 @@
+/* importa fontes do Google Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&family=Roboto:ital,wght@0,700;1,700&display=swap");
+
+/* adiciona espaçamento superior no conteúdo principal */
+main {
+    padding-top: 2rem;
+}
+
+/* imagem de fundo fixa da página */
+.background {
+    background: url("../images/plans-background.jpg") center/cover; /* centraliza e cobre toda área */
+    filter: grayscale(40%); /* aplica filtro preto e branco parcial */
+    width: 100vw; /* largura total da viewport */
+    height: 100vh; /* altura total da viewport */
+    position: fixed; /* fixa no fundo da tela */
+    z-index: -1; /* coloca atrás dos outros elementos */
+}
+
+/* card principal dos planos */
+.package {
+    width: 80%; /* ocupa 80% da largura disponível */
+    margin: 1rem 0; /* espaçamento vertical */
+    border: 4px solid #0e4f1f; /* borda verde */
+    border-left: none; /* remove borda esquerda */
+    position: relative; /* permite posicionamento absoluto interno */
+}
+
+/* efeito ao passar o mouse */
+.package:hover,
+.package:active {
+    box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5); /* sombra */
+    border-color: #ff5454; /* muda borda para vermelho */
+}
+
+/* link que cobre todo o card */
+.package a {
+    text-decoration: none; /* remove sublinhado */
+    color: inherit; /* herda cor do texto */
+    display: block; /* ocupa todo espaço */
+    padding: 2rem; /* espaço interno */
+}
+
+/* selo/badge do plano */
+.package__badge {
+    position: absolute; /* posicionamento relativo ao card */
+    top: 0;
+    right: 0;
+    margin: 1.2rem;
+    font-size: 0.8rem;
+    color: white;
+    background: #ff5454; /* vermelho */
+    padding: 0.5rem;
+}
+
+/* subtítulo do plano */
+.package__subtitle {
+    color: #979797; /* cinza */
+}
+
+/* área de informações internas */
+.package__info {
+    padding: 1rem;
+    border: 1px solid #0e4f1f;
+    color: #0e4f1f;
+    background: white;
+
+    /* estilos visuais chamativos */
+    text-decoration: underline wavy red; /* sublinhado ondulado vermelho */
+    text-shadow: 2px 2px 4px grey; /* sombra no texto */
+
+    /* shorthand da fonte */
+    font: normal normal 700 1.2rem/1.5 "Anonymous Pro", sans-serif;
+}
+
+/* limpa floats */
+.clearfix {
+    clear: both;
+}
+
+/* plano PLUS */
+#plus {
+    background: rgba(213, 255, 220, 0.95); /* verde claro */
+}
+
+/* plano FREE */
+#free {
+    background: rgba(234, 252, 237, 0.95);
+    float: right; /* joga para direita */
+    border-right: none;
+    border-left: 4px solid #0e4f1f;
+    text-align: right;
+}
+
+/* hover específico do FREE */
+#free:hover,
+#free:active {
+    border-left-color: #ff5454;
+}
+
+/* plano PREMIUM */
+#premium {
+    background: rgba(14, 79, 31, 0.95); /* verde escuro */
+}
+
+/* título do premium em branco */
+#premium .package__title {
+    color: white;
+}
+
+/* subtítulo do premium mais claro */
+#premium .package__subtitle {
+    color: #bbb;
+}
+
+/* responsividade para telas maiores que 40rem (~640px) */
+@media (min-width: 40rem) {
+    main {
+        max-width: 1500px;
+        margin-left: auto;
+        margin-right: auto; /* centraliza conteúdo */
+    }
+}
+
+/* telas muito grandes */
+@media (min-width: 1500px) {
+
+    /* adiciona borda esquerda novamente */
+    .package {
+        border-left: 4px solid #0e4f1f;
+    }
+
+    /* adiciona borda direita no FREE */
+    #free {
+        border-right: 4px solid #0e4f1f;
+    }
+
+    /* hover específico ajustado */
+    #free:hover,
+    #free:active {
+        border-right-color: #ff5454;
+    }
+}

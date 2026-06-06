@@ -1,0 +1,39 @@
+/* ===== HTML (ELEMENTO RAIZ DA PÁGINA) ===== */
+html {
+    background: #b3b3b3; /* Cor de fundo do html (área externa) */
+    padding: 15px;       /* Espaço interno do html */
+    border: 5px solid white; /* Borda branca ao redor do html */
+    margin: 15px;        /* Espaço externo do html */
+    height: 2000px;      /* Força scroll na página */
+}
+
+
+/* ===== BODY ===== */
+body {
+    background: #fa923f; /* Fundo laranja do body */
+    padding: 20px;       /* Espaço interno */
+    border: 5px solid black; /* Borda preta */
+    margin: 0;           /* Remove margem padrão do navegador */
+}
+
+
+/* ===== ELEMENTO PAI ===== */
+.parent {
+    background: white;   /* Fundo branco */
+    padding: 20px;       /* Espaçamento interno */
+    border: 5px solid black; /* Borda preta */
+    margin: 0;
+    position: relative;
+    top: 200px;
+}
+
+
+/* ===== SPAN DENTRO DO PARENT ===== */
+.parent div {
+    background: rgb(105, 105, 109); /* Fundo cinza */
+    color: white;       /* Texto branco */
+    padding: 10px;      /* Espaço interno */
+    border: 5px solid black; /* Borda preta */
+    margin: 10px;       /* Espaço externo */
+}
+

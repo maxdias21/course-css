@@ -1,0 +1,287 @@
+/* HERO / SEÇÃO PRINCIPAL DO PRODUTO */
+#product-overview {
+    /* fundo com 3 camadas:
+       1️⃣ gradient escuro por cima da imagem
+       2️⃣ imagem principal
+       3️⃣ cor fallback caso imagem não carregue */
+    background: linear-gradient(to top, rgba(80, 68, 18, 0.6) 10%, transparent),
+    url("images/freedom.jpg") center/cover no-repeat border-box,
+    #ff1b68;
+
+    width: 100vw; /* ocupa toda largura da viewport */
+    height: 33vh; /* altura proporcional à tela */
+
+    position: relative; /* necessário para posicionar o h1 absoluto dentro */
+}
+
+/* título dentro da seção hero */
+#product-overview h1 {
+    color: white;
+    font-family: "Anton", sans-serif;
+
+    /* posicionamento dentro da seção */
+    position: absolute;
+    bottom: 5%;
+    left: 3%;
+
+    font-size: 1.6rem;
+}
+
+/* RESPONSIVO: telas maiores */
+@media (min-width: 40rem) and (min-height: 40rem) {
+
+    /* aumenta a área da hero */
+    #product-overview {
+        height: 40vh;
+
+        /* reposiciona imagem para mostrar parte melhor */
+        background-position: 50% 25%;
+    }
+
+    /* título maior em telas grandes */
+    #product-overview h1 {
+        font-size: 3rem;
+    }
+}
+
+/* título padrão das seções */
+.section-title {
+    color: #2ddf5c;
+    text-align: center;
+}
+
+/* CARD DE PLANO (pricing) */
+.plan {
+    background: #d5ffdc;
+
+    text-align: center;
+
+    padding: 1rem;
+    margin: 0.5rem 0;
+
+    width: 100%;
+
+    /* flex para distribuir conteúdo verticalmente */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* plano destacado (ex: plano recomendado) */
+.plan--highlighted {
+    background: #19b84c;
+    color: white;
+
+    box-shadow: 2px 2px 2px 2px rgba(0, 0, 0, 0.6);
+
+    z-index: 50; /* fica acima dos outros cards */
+}
+
+/* etiqueta do plano (ex: "BEST VALUE") */
+.plan__annotation {
+    background: white;
+    color: #19b84c;
+
+    padding: 0.5rem;
+
+    box-shadow: 2px 2px 2px 2px rgba(0, 0, 0, 0.5);
+
+    border-radius: 8px;
+}
+
+/* título do plano */
+.plan__title {
+    color: #0e4f1f;
+}
+
+/* preço do plano */
+.plan__price {
+    color: #858585;
+}
+
+/* sobrescreve cores quando plano está destacado */
+.plan--highlighted .plan__title {
+    color: white;
+}
+
+.plan--highlighted .plan__price {
+    color: #0e4f1f;
+}
+
+/* lista de features do plano */
+.plan__features {
+    list-style: none; /* remove bullets */
+    margin: 0;
+    padding: 0;
+}
+
+/* cada item da lista */
+.plan__feature {
+    margin: 0.5rem 0;
+}
+
+/* RESPONSIVO: layout de planos em linha */
+@media (min-width: 40rem) {
+
+    /* container dos planos */
+    .plan__list {
+        width: 100%;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* cada plano vira um card lado a lado */
+    .plan {
+        display: inline-block;
+
+        width: 30%;
+
+        vertical-align: middle;
+
+        min-width: 13rem;
+        max-width: 25rem;
+    }
+
+    /* sombra ajustada */
+    .plan--highlighted {
+        box-shadow: 2px 2px 2px 2px rgba(0, 0, 0, 0.5);
+    }
+}
+
+/* SEÇÃO DE FEATURES */
+#key-features {
+    background: #ff1b68;
+
+    margin-top: 5rem;
+    padding: 1rem;
+}
+
+/* título da seção features */
+#key-features .section-title {
+    color: white;
+    margin: 2rem;
+}
+
+/* lista de features */
+.key-feature__list {
+    list-style: none;
+
+    margin: 0;
+    padding: 0;
+
+    text-align: center;
+}
+
+/* círculo do ícone da feature */
+.key-feature__image {
+    background: #ffcede;
+
+    width: 128px;
+    height: 128px;
+
+    border: 2px solid #424242;
+
+    border-radius: 50%; /* cria círculo */
+
+    margin: auto;
+    padding: 1.5rem;
+}
+
+/* texto da feature */
+.key-feature__description {
+    text-align: center;
+
+    font-weight: bold;
+
+    color: white;
+
+    font-size: 1.2rem;
+}
+
+/* RESPONSIVO: features lado a lado */
+@media (min-width: 40rem) {
+
+    .key-feature {
+        width: 30%;
+        max-width: 25rem;
+
+        vertical-align: top;
+    }
+
+    .key-feature__list {
+        display: flex;
+        justify-content: center;
+    }
+}
+
+/* MODAL (popup de confirmação) */
+.modal {
+    position: fixed;
+
+    display: none; /* escondido por padrão */
+
+    z-index: 200;
+
+    top: 20%;
+    left: 30%;
+
+    width: 40%;
+
+    background: white;
+
+    padding: 1rem;
+
+    border: 1px solid #ccc;
+
+    box-shadow: 1px 1px 1px rgba(0, 0, 0, 0.5);
+}
+
+/* título do modal */
+.modal__title {
+    text-align: center;
+
+    margin: 0 0 1rem 0;
+}
+
+/* container dos botões */
+.modal__actions {
+    text-align: center;
+}
+
+/* botão padrão */
+.modal__action {
+    border: 1px solid #0e4f1f;
+    background: #0e4f1f;
+
+    text-decoration: none;
+
+    color: white;
+
+    font: inherit;
+
+    padding: 0.5rem 1rem;
+
+    cursor: pointer;
+}
+
+/* efeito hover */
+.modal__action:hover,
+.modal__action:active {
+    background: #2ddf5c;
+    border-color: #2ddf5c;
+}
+
+/* botão negativo (cancelar / deletar) */
+.modal__action--negative {
+    background: red;
+    border-color: red;
+}
+
+/* hover do botão negativo */
+.modal__action--negative:hover,
+.modal__action--negative:active {
+    background: #ff5454;
+    border-color: #ff5454;
+}

@@ -1,0 +1,3 @@
+sass --watch test.scss:test.css
+
+sass .\test\main.scss .\test\test.css

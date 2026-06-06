@@ -1,0 +1,152 @@
+/* ===== RESET GLOBAL ===== */
+
+* {
+    box-sizing: border-box; /* Inclui padding e border no cálculo do tamanho */
+}
+
+
+/* ===== CONFIGURAÇÕES DO BODY ===== */
+
+body {
+    font-family: "Montserrat", sans-serif; /* Fonte padrão do site */
+    margin: 0; /* Remove margem padrão do navegador */
+}
+
+
+/* ===== HEADER (TOPO DO SITE) ===== */
+
+.main-header {
+    width: 100%; /* Ocupa toda a largura da tela */
+    background: #2ddf5c; /* Fundo verde */
+    padding: 8px 16px; /* Espaçamento interno */
+}
+
+/* Logo e navegação lado a lado */
+.main-header > div {
+    display: inline-block; /* Permite alinhamento horizontal */
+    vertical-align: middle; /* Alinha verticalmente */
+}
+
+/* Logo / marca */
+.main-header__brand {
+    color: #0e4f1f; /* Verde escuro */
+    text-decoration: none; /* Remove sublinhado */
+    font-weight: bold; /* Negrito */
+    font-size: 22px; /* Tamanho da fonte */
+}
+
+
+/* ===== NAVEGAÇÃO ===== */
+
+.main-nav {
+    display: inline-block; /* Fica ao lado do logo */
+    text-align: right; /* Alinha menu à direita */
+    width: calc(100% - 74px); /* Ocupa espaço restante */
+    vertical-align: middle;
+}
+
+/* Lista de links */
+.main-nav__items {
+    margin: 0; /* Remove margens */
+    padding: 0; /* Remove padding */
+    list-style: none; /* Remove bullets */
+}
+
+/* Item individual do menu */
+.main-nav__item {
+    display: inline-block; /* Links lado a lado */
+    margin: 0 16px; /* Espaçamento horizontal */
+}
+
+/* Links do menu */
+.main-nav__item a {
+    text-decoration: none; /* Remove sublinhado */
+    color: #0e4f1f; /* Verde escuro */
+    font-weight: bold;
+    padding: 3px 0; /* Área clicável */
+}
+
+/* Hover padrão do menu */
+.main-nav__item a:hover,
+.main-nav__item a:active {
+    color: white; /* Texto branco */
+    border-bottom: 5px solid white; /* Linha inferior */
+}
+
+
+/* ===== BOTÃO CTA DO MENU ===== */
+
+.main-nav__item--cta a {
+    color: white; /* Texto branco */
+    background: #ff1b68; /* Fundo rosa */
+    padding: 8px 16px; /* Espaçamento interno */
+    border-radius: 8px; /* Bordas arredondadas */
+}
+
+/* Hover do CTA */
+.main-nav__item--cta a:hover,
+.main-nav__item--cta a:active {
+    color: #ff1b68; /* Inverte cores */
+    background: white;
+    border: none;
+}
+
+
+/* ===== FOOTER ===== */
+
+.main-footer {
+    background: black; /* Fundo preto */
+    padding: 32px; /* Espaçamento interno */
+    margin-top: 48px; /* Distância do conteúdo acima */
+}
+
+/* Lista de links do footer */
+.main-footer__links {
+    list-style: none; /* Remove bullets */
+    padding: 0;
+    text-align: center; /* Centraliza os links */
+}
+
+/* Item individual do footer */
+.main-footer__link {
+    margin: 0 16px; /* Espaçamento horizontal */
+    display: inline-block; /* Links lado a lado */
+}
+
+/* Links do footer */
+.main-footer__link a {
+    color: white; /* Texto branco */
+    text-decoration: none; /* Remove sublinhado */
+}
+
+/* Hover do footer */
+.main-footer__link a:hover,
+.main-footer__link a:active {
+    color: #ccc; /* Cinza claro */
+}
+
+
+/* ===== BOTÕES GERAIS ===== */
+
+.button {
+    background: #0e4f1f; /* Fundo verde */
+    color: white; /* Texto branco */
+    font: inherit; /* Usa a fonte do pai */
+    border: 1px solid #0e4f1f; /* Borda verde */
+    padding: 8px; /* Espaçamento interno */
+    border-radius: 8px; /* Bordas arredondadas */
+    font-weight: bold; /* Texto em negrito */
+    cursor: pointer; /* Cursor de clique */
+}
+
+/* Hover e clique */
+.button:hover,
+.button:active {
+    background: white; /* Inverte cores */
+    color: #0e4f1f;
+}
+
+/* Remove outline padrão */
+.button:focus {
+    outline: none;
+}

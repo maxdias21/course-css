@@ -1,0 +1,7 @@
+@use "sass:map";
+
+// $main-color: #521751;
+$colors: (main: #521751, secondary: #fa923f);
+
+$background-color: #fae5ff;
+$border-default: 0.06rem solid map.get($colors, main);

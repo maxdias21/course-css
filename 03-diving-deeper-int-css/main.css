@@ -1,0 +1,217 @@
+/* =======================================================
+   CONFIGURAÇÕES GLOBAIS (vale para TODA a página)
+======================================================= */
+
+/* Aplica a regra a TODOS os elementos da página */
+* {
+    box-sizing: border-box;
+    /* Faz com que padding e border NÃO aumentem o tamanho do elemento */
+}
+
+/* Faz o documento ocupar 100% da altura da tela */
+html {
+    height: 100%;
+}
+
+/* Estiliza o corpo da página */
+body {
+    font-family: "Montserrat", sans-serif;
+    /* Define a fonte padrão do site */
+
+    margin: 0;
+    /* Remove a margem branca padrão do navegador */
+}
+
+/* =======================================================
+   SEÇÃO PRINCIPAL DO SITE
+======================================================= */
+
+#product-overview {
+    background: url('freedom.jpg');
+    /* Define uma imagem como fundo */
+
+    width: 100%;
+    /* Ocupa toda a largura disponível */
+
+    height: 100%;
+    /* Ocupa toda a altura da tela */
+
+    padding: 80px;
+    /* Cria espaço interno em todos os lados */
+}
+
+/* Título das seções */
+.section-title {
+    color: #2ddf5c;
+    /* Define a cor do texto como verde */
+}
+
+/* =======================================================
+   HEADER (CABEÇALHO)
+======================================================= */
+
+.main-header {
+    width: 100%;
+    /* Ocupa toda a largura da página */
+
+    background-color: #2ddf5c;
+    /* Fundo verde */
+
+    padding: 8px 16px;
+    /* 8px em cima/baixo e 16px nas laterais */
+}
+
+/* Seleciona APENAS divs que são filhas diretas do header */
+.main-header > div {
+    display: inline-block;
+    /* Permite ficar na mesma linha */
+
+    vertical-align: middle;
+    /* Centraliza verticalmente */
+}
+
+/* Marca / logo do site */
+.main-header__brand {
+    color: #0e4f1f;
+    /* Verde escuro */
+
+    text-decoration: none;
+    /* Remove sublinhado do link */
+
+    font-weight: bold;
+    /* Deixa o texto em negrito */
+
+    font-size: 28px;
+    /* Aumenta o tamanho do texto */
+}
+
+/* =======================================================
+   NAVEGAÇÃO (MENU)
+======================================================= */
+
+.main-nav {
+    display: inline-block;
+    /* Faz o menu ficar na mesma linha do logo */
+
+    text-align: right;
+    /* Alinha os itens do menu à direita */
+
+    width: calc(100% - 100px);
+    /* Ocupa quase toda largura, menos o espaço do logo */
+
+    vertical-align: middle;
+    /* Centraliza verticalmente */
+}
+
+/* Lista do menu (<ul>) */
+.main-nav__items {
+    padding: 0;
+    /* Remove espaçamento interno padrão da lista */
+
+    margin: 0;
+    /* Remove margem padrão do navegador */
+
+    list-style: none;
+    /* Remove as bolinhas da lista */
+
+    color: #0e4f1f;
+    /* Cor padrão do texto */
+}
+
+/* Cada item da lista (<li>) */
+.main-nav__item {
+    display: inline;
+    /* Coloca os itens lado a lado */
+
+    padding: 20px;
+    /* Espaço interno ao redor do item */
+
+    margin: 0 16px;
+    /* Espaço externo entre os itens */
+}
+
+/* Estiliza os LINKS dentro do menu */
+.main-nav__item a {
+    text-decoration: none;
+    /* Remove sublinhado */
+
+    font-weight: bold;
+    /* Deixa o texto em negrito */
+
+    padding-bottom: 10px;
+    /* Dá espaço embaixo para o efeito da borda */
+
+    border-bottom: 5px solid transparent;
+    /* Cria uma borda invisível para evitar "pulo" no hover */
+}
+
+/* Adiciona "(Link)" depois de cada link do menu */
+.main-nav__item a::after {
+    content: " (Link)";
+    /* Cria conteúdo extra só via CSS */
+
+    color: red;
+    /* Deixa esse texto vermelho */
+}
+
+/* Efeito quando passa o mouse */
+.main-nav__item a:hover {
+    color: white;
+    /* Texto fica branco */
+
+    border-bottom: 5px solid black;
+    /* Aparece uma linha preta embaixo */
+}
+
+/* Efeito quando clica no link */
+.main-nav__item a:active {
+    color: green;
+    /* Texto fica verde */
+
+    border-bottom: 5px solid black;
+    /* Mantém a linha preta */
+}
+
+/* =======================================================
+   BOTÃO CTA (CALL TO ACTION)
+======================================================= */
+
+.main-nav__item-cta a {
+    color: white;
+    /* Texto branco */
+
+    background: #ff1b68;
+    /* Fundo rosa */
+
+    padding: 8px 6px;
+    /* Espaço interno do botão */
+
+    border-radius: 8px;
+    /* Deixa os cantos arredondados */
+}
+
+/* Hover e active do botão */
+.main-nav__item-cta a:hover,
+.main-nav__item-cta a:active {
+    color: #ff1b68;
+    /* Texto fica rosa */
+
+    background: white;
+    /* Fundo fica branco */
+
+    border: none;
+    /* Remove qualquer borda */
+}
+
+/* =======================================================
+   TIPOGRAFIA (TEXTO)
+======================================================= */
+
+/* Estiliza a primeira letra de todo <p> */
+p::first-letter {
+    color: red;
+    /* Primeira letra fica vermelha */
+
+    font-size: 20px;
+    /* Aumenta o tamanho da primeira letra */
+}

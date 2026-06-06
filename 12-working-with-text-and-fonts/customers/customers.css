@@ -1,0 +1,98 @@
+/* adiciona espaço no topo do conteúdo principal */
+main {
+    padding-top: 2.5rem;
+}
+
+/* container geral do depoimento */
+.testimonial {
+    font-size: 1.2rem; /* aumenta levemente o tamanho da fonte */
+}
+
+/* container da imagem do depoimento */
+.testimonial__image-container {
+    width: 100%; /* ocupa toda largura disponível */
+    max-width: 40rem; /* limita largura máxima */
+    box-shadow: 3px 3px 5px 3px rgba(0, 0, 0, 0.3); /* sombra ao redor */
+}
+
+/* imagem dentro do container */
+.testimonial__image {
+    width: 100%; /* imagem ocupa toda largura do container */
+    vertical-align: top; /* remove espaço extra abaixo da imagem */
+}
+
+/* área de informações (nome, subtítulo, texto) */
+.testimonial__info {
+    text-align: right; /* alinha texto à direita por padrão */
+    padding: 0.9rem; /* espaço interno */
+}
+
+/* estilização específica para o cliente 2 */
+#customer-2.testimonial {
+    text-align: right; /* mantém alinhamento à direita */
+}
+
+/* inverte alinhamento do bloco de informações do cliente 2 */
+#customer-2 .testimonial__info {
+    text-align: left;
+}
+
+/* nome do cliente */
+.testimonial__name {
+    margin: 0.2rem; /* pequeno espaçamento externo */
+    color: #ff5454; /* vermelho */
+    font-size: 2rem; /* destaque maior */
+}
+
+/* subtítulo (ex: cargo ou empresa) */
+.testimonial__subtitle {
+    margin: 0;
+    font-size: 1.1rem;
+    color: #ccc; /* cinza claro */
+}
+
+/* link dentro do subtítulo */
+.testimonial__subtitle a {
+    color: inherit; /* herda a cor do elemento pai */
+    text-decoration: none; /* remove sublinhado */
+}
+
+/* efeito hover no link do subtítulo */
+.testimonial__subtitle a:hover,
+.testimonial__subtitle a:active {
+    color: #7a7a7a; /* cinza mais escuro ao passar mouse */
+}
+
+/* texto principal do depoimento */
+.testimonial__text {
+    margin: 0.2rem;
+    font-variant: small-caps; /* transforma letras em small caps */
+    font-stretch: condensed; /* tenta condensar largura da fonte */
+    letter-spacing: -0.5px; /* reduz espaçamento entre letras */
+    white-space: normal; /* quebra linha normalmente */
+}
+
+/* responsividade para telas maiores que 40rem (~640px) */
+@media (min-width: 40rem) {
+
+    /* centraliza o bloco testimonial e limita largura */
+    .testimonial {
+        margin: 3rem auto;
+        max-width: 1500px;
+    }
+
+    /* imagem ocupa 66% da largura e fica ao lado do texto */
+    .testimonial__image-container {
+        display: inline-block;
+        vertical-align: middle;
+        width: 66%;
+    }
+
+    /* área de informações ocupa 30% ao lado da imagem */
+    .testimonial__info {
+        display: inline-block;
+        vertical-align: middle;
+        width: 30%;
+    }
+
+}

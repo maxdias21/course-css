@@ -1,0 +1,160 @@
+#product-overview {
+    background: linear-gradient(to top, rgba(80, 68, 18, 0.6), transparent), url("freedom.jpg") left 10% bottom 10%/cover no-repeat border-box padding-box, #ff1b68;
+
+
+    /*Aqui eu coloco a imagem + position + size + repeat + origin + clip
+    por isso comentei os background abaixo (está na ordem de posicionamento)
+    background: url("freedom.jpg") left 10% bottom 10%/cover no-repeat border-box padding-box;
+    */
+    /*
+    background-image: url("freedom.jpg"); Define a imagem de fundo do container
+    background-position: 10% 10%; Posiciona a imagem: 10% da esquerda e 10% de cima Estou usando isso direto no background
+    background-size: 80%;  Ajusta o tamanho da imagem: 80% do container (mantém proporção)
+    background-repeat: no-repeat; A imagem NÃO se repete; só aparece uma vez
+    background-origin: border-box; Define de onde a imagem começa a ser desenhada: a partir da borda
+    background-clip: border-box;  Define até onde a imagem vai pintar: cobre borda, padding e conteúdo
+    */
+    /* background-image: linear-gradient(to left bottom, red, blue); */
+    /* background-image: linear-gradient(180deg, red, blue, green, yellow); */
+    /* background-image: linear-gradient(red,transparent); */
+    /* background-image: linear-gradient(red 80%,blue 50%, rgba(0,0,0,0.3)); */
+    /*
+    background-image: radial-gradient(red, blue, yellow);
+    background-image: radial-gradient(circle, red, blue, yellow);
+    background-image: radial-gradient(circle at top, red, blue, yellow);
+    background-image: radial-gradient(circle at top left, red, blue, yellow);
+    background-image: radial-gradient(ellipse 200px 100px at center center, red, blue, yellow);
+    background-image: radial-gradient(closest-corner,red, blue, yellow);
+    */
+    background-size: 100% 100%;
+    background-attachment: local; /* Faz a imagem se mover junto com o conteúdo interno se houver scroll */
+    border: 2px solid yellow; /* Borda amarela de 2px ao redor do container */
+    width: 100%; /* Largura total do elemento pai */
+    height: 528px; /* Altura fixa de 528px */
+    padding: 20px; /* Espaço interno entre o conteúdo e a borda */
+    margin-top: 43px; /* Espaço acima do container */
+    position: relative; /* Permite posicionar elementos filhos de forma absoluta dentro do container */
+    overflow: auto; /* Se o conteúdo passar da altura, cria scroll interno */
+}
+
+/* Explicando delicadamente algumas propriedades de fundo:
+- background-origin = "de onde começa a imagem"
+- background-clip = "até onde a imagem vai pintar"
+- background-attachment = "como o fundo se comporta ao rolar"
+- background-position = "onde a imagem aparece dentro do container"
+- background-size = "qual tamanho a imagem terá" */
+
+.section-title {
+    color: #2ddf5c; /* Cor verde para títulos de seções */
+    text-align: center; /* Centraliza o texto horizontalmente */
+}
+
+#product-overview h1 {
+    color: white; /* Cor do título em branco */
+    font-family: "Anton", sans-serif; /* Fonte do título */
+    position: absolute; /* Posiciona o h1 em relação ao #product-overview */
+    bottom: 5%; /* Afasta 5% do fundo do container */
+    left: 3%; /* Afasta 3% da esquerda do container */
+}
+
+.plan__list {
+    width: 80%; /* Largura da lista de planos */
+    margin: auto; /* Centraliza horizontalmente */
+    text-align: center; /* Centraliza o texto interno */
+}
+
+.plan {
+    background: #d5ffdc; /* Fundo verde claro para cada plano */
+    text-align: center; /* Centraliza texto dentro do plano */
+    padding: 16px; /* Espaço interno */
+    margin: 8px; /* Espaço entre os planos */
+    display: inline-block; /* Faz os planos ficarem lado a lado */
+    width: 30%; /* Largura de cada plano */
+    vertical-align: middle; /* Alinha verticalmente com outros elementos inline-block */
+}
+
+.plan--highlighted {
+    background: #19b84c; /* Fundo verde escuro para plano destacado */
+    color: white; /* Texto branco */
+    box-shadow: 2px 2px 2px 2px rgba(0, 0, 0, 0.5); /* Sombra leve para dar profundidade */
+}
+
+.plan__annotation {
+    background: white; /* Fundo branco para anotações */
+    color: #19b84c; /* Texto verde */
+    padding: 8px; /* Espaço interno */
+    box-shadow: 2px 2px 2px 2px rgba(0, 0, 0, 0.5); /* Sombra leve */
+    border-radius: 8px; /* Bordas arredondadas */
+}
+
+.plan__title {
+    color: #0e4f1f; /* Título do plano em verde escuro */
+}
+
+.plan__price {
+    color: #858585; /* Preço em cinza */
+}
+
+.plan--highlighted .plan__title {
+    color: white; /* Título do plano destacado em branco */
+}
+
+.plan--highlighted .plan__price {
+    color: #0e4f1f; /* Preço do plano destacado em verde escuro */
+}
+
+.plan__features {
+    list-style: none; /* Remove marcadores da lista */
+    margin: 0; /* Remove margens padrão */
+    padding: 0; /* Remove padding padrão */
+}
+
+.plan__feature {
+    margin: 8px 0; /* Espaço entre itens da lista de recursos */
+}
+
+#key-features {
+    background: #ff1b68; /* Fundo rosa forte para a seção de features */
+    margin-top: 80px; /* Espaço acima da seção */
+    padding: 16px; /* Espaço interno */
+}
+
+#key-features .section-title {
+    color: white; /* Título em branco */
+    margin: 32px; /* Espaço ao redor do título */
+}
+
+.key-feature__list {
+    list-style: none; /* Remove marcadores da lista */
+    margin: 0;
+    padding: 0;
+    text-align: center; /* Centraliza os itens */
+}
+
+.key-feature {
+    display: inline-block; /* Coloca features lado a lado */
+    width: 30%; /* Largura de cada feature */
+    vertical-align: top; /* Alinha no topo */
+}
+
+.key-feature__image {
+    background: #ffcede; /* Fundo rosa claro para imagens */
+    width: 128px;
+    height: 128px;
+    border: 2px solid #424242; /* Borda cinza escuro */
+    border-radius: 50%; /* Torna circular */
+    margin: auto; /* Centraliza horizontalmente */
+    padding: 20px;
+}
+
+.key-feature__description {
+    text-align: center; /* Centraliza texto */
+    font-weight: bold; /* Texto em negrito */
+    color: white; /* Texto branco */
+    font-size: 20px; /* Tamanho da fonte */
+}
+
+/* Comentário antigo, fonte global desativada */
+/* h1 {
+    font-family: sans-serif;
+} */

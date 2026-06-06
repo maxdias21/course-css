@@ -1,0 +1,112 @@
+@use "sass:map";
+@use "sass:color";
+
+@use 'variables' as *;
+@use "typography.css";
+
+@mixin display-flex() {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+}
+
+;
+
+@mixin media-min-width($width) {
+  @media (min-width: $width) {
+    @content;
+  }
+}
+
+;
+
+html {
+  font-size: 94.75%;
+  @include media-min-width(40rem) {
+    font-size: 125%;
+  }
+
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+
+.container {
+  @include display-flex();
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: flex;
+  flex: {
+    direction: column;
+    wrap: nowrap;
+  }
+  align-items: center;
+  padding: 3rem 0;
+  box-sizing: border-box;
+}
+
+.sass-section {
+  border: $border-default;
+  background: color.adjust(map.get($colors, main), $lightness: 70%, $space: hsl);
+  padding: 2rem + 0.1;
+  text-align: center;
+  width: 90%;
+  box-sizing: border-box;
+
+  @media (min-width: 40rem) {
+    width: 30rem;
+  }
+}
+
+.sass-introduction {
+  @extend .sass-section;
+  box-shadow: 0.2rem 0.3rem 0.1rem #ccc;
+
+  p {
+    margin: 0;
+  }
+}
+
+.sass-details {
+  @extend .sass-section;
+  margin: 2rem 0;
+}
+
+.section-header {
+  border-bottom: $border-default;
+
+  h1 {
+    margin: 0 0 1rem 0;
+  }
+}
+
+.documentation-links {
+  list-style: none;
+  margin: 1rem 0 0 0;
+  padding: 0;
+  @include display-flex();
+  flex-direction: column;
+
+  li {
+    margin: 0.2rem 0;
+    background: white;
+  }
+
+  .documentation-link {
+    text-decoration: none;
+    color: map.get($colors, main);
+    display: block;
+    padding: 0.2rem;
+    border: $border-default;
+
+    &:hover,
+    &:active {
+      color: white;
+      background: map.get($colors, secondary);
+      border-color: map.get($colors, secondary);
+    }
+  }
+}
+
